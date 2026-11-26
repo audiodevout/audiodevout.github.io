@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Instagram story 1 of 2, 1080x1920: the problem + the fix.
+     The sidebar is a drawing of the extension's News section in YouTube's dark
+     sidebar (same layout as content.css, scaled up). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="story.css">
+<style>
+  .sidebar {
+    width: 600px;
+    margin: 64px 0 0;
+    padding: 16px 20px;
+    background: #0f0f0f;
+    border: 1px solid #4a4a4a;
+    font-family: "Roboto", Arial, sans-serif;
+    color: #f1f1f1;
+    box-sizing: border-box;
+  }
+  .sidebar h2 { margin: 0; padding: 12px 20px 8px; font-size: 32px; font-weight: 700; }
+  .entry {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    height: 72px;
+    padding: 0 20px;
+    border-radius: 16px;
+    font-size: 30px;
+  }
+  .entry.on { background: rgba(255, 255, 255, 0.1); font-weight: 500; }
+  .entry svg { width: 40px; height: 40px; fill: #f1f1f1; flex: 0 0 auto; }
+  .divider { height: 1px; margin: 14px 0; background: rgba(255, 255, 255, 0.2); }
+  .muted { color: #aaaaaa; }
+  .muted svg { fill: #aaaaaa; }
+</style>
+</head>
+<body>
+  <p class="kicker"><img src="icon.svg" alt="">New · Free Chrome extension</p>
+  <h1>YouTube hid<br>the News<br>button.</h1>
+  <p class="lead">The News page still works. This puts the button back in your sidebar.</p>
+
+  <div class="sidebar" aria-hidden="true">
+    <h2>News</h2>
+    <div class="entry on"><svg viewBox="0 0 24 24"><path d="M3 4h14v16H5a2 2 0 0 1-2-2V4zm2 3v2h10V7H5zm0 4v2h10v-2H5zm0 4v2h7v-2H5zm14-7h2v10a2 2 0 0 1-2 2V8z"/></svg>India</div>
+    <div class="entry"><svg viewBox="0 0 24 24"><path d="M3 4h14v16H5a2 2 0 0 1-2-2V4zm2 3v2h10V7H5zm0 4v2h10v-2H5zm0 4v2h7v-2H5zm14-7h2v10a2 2 0 0 1-2 2V8z"/></svg>Netherlands</div>
+    <div class="entry"><svg viewBox="0 0 24 24"><path d="M3 4h14v16H5a2 2 0 0 1-2-2V4zm2 3v2h10V7H5zm0 4v2h10v-2H5zm0 4v2h7v-2H5zm14-7h2v10a2 2 0 0 1-2 2V8z"/></svg>United States</div>
+    <div class="divider"></div>
+    <div class="entry muted"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm3.5 3.5-5 2-2 5 5-2 2-5z"/></svg>Explore</div>
+  </div>
+
+  <p class="foot"><span class="aside">a tiny fix for YouTube's enshittification</span><span class="name">News Button for YouTube</span></p>
+</body>
+</html>

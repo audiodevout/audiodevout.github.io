@@ -1,0 +1,81 @@
+/* Instagram stories, 1080x1920. Same look as screenshot.html (atharvagupta.net):
+   black ground, grain, Alte Haas Grotesk, tilted uppercase heading with a soft
+   white glow, the red icon as the only colour. Content stays out of Instagram's
+   top ~250px and bottom ~340px. */
+@font-face { font-family: "Alte Haas Grotesk"; font-weight: 400; src: url("../../../assets/fonts/alte-haas-grotesk/AlteHaasGroteskRegular.ttf") format("truetype"); }
+@font-face { font-family: "Alte Haas Grotesk"; font-weight: 700; src: url("../../../assets/fonts/alte-haas-grotesk/AlteHaasGroteskBold.ttf") format("truetype"); }
+@font-face { font-family: "Roboto"; font-weight: 400; src: url("../../fonts/roboto-latin-400.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-weight: 500; src: url("../../fonts/roboto-latin-500.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-weight: 700; src: url("../../fonts/roboto-latin-700.woff2") format("woff2"); }
+
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+body {
+  position: relative;
+  box-sizing: border-box;
+  padding: 250px 96px 340px;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: #fff;
+  font-family: "Alte Haas Grotesk", Helvetica, Arial, sans-serif;
+}
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body > * { position: relative; }
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0 0 48px;
+  font-size: 30px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.kicker img { width: 72px; height: 72px; }
+
+h1 {
+  margin: 0;
+  font-size: 108px;
+  line-height: 0.96;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  transform-origin: left top;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.25);
+}
+
+.lead {
+  margin: 56px 0 0;
+  font-size: 46px;
+  line-height: 1.25;
+  max-width: 860px;
+}
+
+.foot {
+  margin: auto 0 0;
+  padding-top: 40px;
+  font-size: 30px;
+  line-height: 1.35;
+}
+.foot .aside { display: block; margin-bottom: 14px; font-size: 26px; opacity: 0.6; }
+.foot .name { letter-spacing: 0.16em; text-transform: uppercase; }
+.foot strong { display: block; margin-bottom: 10px; font-size: 52px; font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; }
+
+/* Real popup UI, framed like the store screenshot. */
+.popup-slot { margin-top: 56px; }
+.frame {
+  width: 300px;
+  overflow: hidden;
+  background: #0f0f0f;
+  border: 1px solid #4a4a4a;
+  transform-origin: left top;
+}
+.frame iframe { width: 300px; border: 0; display: block; }

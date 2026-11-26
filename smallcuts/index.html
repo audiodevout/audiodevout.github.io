@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>smallcuts — Atharva Gupta</title>
+  <meta name="description" content="smallcuts: a walkable real-time white cube with two slide projectors throwing laser-engraved red acrylic slides. By Atharva Gupta.">
+  <link rel="canonical" href="https://atharvagupta.net/smallcuts/">
+  <meta property="og:title" content="smallcuts — Atharva Gupta">
+  <meta property="og:description" content="A walkable white cube with two slide projectors and engraved red acrylic slides.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="../assets/icons/favicon.ico">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-label="Real-time 3D white cube with two slide projectors"></canvas>
+
+  <section id="splash" class="splash">
+    <div class="splash__inner">
+      <p class="splash__kicker">Atharva Gupta</p>
+      <h1 class="splash__title">smallcuts</h1>
+      <p class="splash__line">A white cube, two slide projectors, red cast acrylic. Light passes through the engraving and lands on the wall.</p>
+      <button id="play" class="splash__play" disabled>
+        <span class="splash__play-label">Loading</span>
+        <span class="splash__bar"><span id="bar" class="splash__bar-fill"></span></span>
+      </button>
+      <p class="splash__hint">Sound on. Headphones recommended.</p>
+    </div>
+    <a class="splash__back" href="../">← atharvagupta.net</a>
+  </section>
+
+  <div id="hud" class="hud" hidden>
+    <div class="hud__top">
+      <button id="btn-mute" class="hud__btn" aria-pressed="false">Sound on</button>
+      <button id="btn-exit" class="hud__btn">Exit</button>
+    </div>
+    <nav class="hud__goto" aria-label="Go to">
+      <button data-goto="entrance" class="hud__btn">Entrance</button>
+      <button data-goto="kodak" class="hud__btn">Kodak</button>
+      <button data-goto="wall" class="hud__btn">Wall</button>
+      <button data-goto="prado" class="hud__btn">Prado</button>
+      <button data-goto="screen" class="hud__btn">Screen</button>
+    </nav>
+    <p id="hint" class="hud__hint"></p>
+    <div id="stick" class="stick" aria-hidden="true"><div id="stick-knob" class="stick__knob"></div></div>
+  </div>
+
+  <noscript><p class="nojs">smallcuts needs JavaScript and WebGL.</p></noscript>
+  <script>
+    // Module scripts cannot run from file://, and anything that fails before load would leave "Loading" forever.
+    (function () {
+      var label = document.querySelector('.splash__play-label');
+      if (location.protocol === 'file:') { label.textContent = 'Open via a local server'; document.querySelector('.splash__line').textContent = 'This page has to be served over http. In the site folder run "npm run dev" and open http://localhost:8080/smallcuts/.'; return; }
+      setTimeout(function () { if (!window.__smallcuts) label.textContent = 'Still loading… check your connection'; }, 30000);
+    })();
+  </script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
