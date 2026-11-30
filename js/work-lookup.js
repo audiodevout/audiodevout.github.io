@@ -68,7 +68,8 @@
         images: item.images || [],
         videos: item.videos || [],
         urls: item.urls || {},
-        shapeOrder: item.shapeOrder || null
+        shapeOrder: item.shapeOrder || null,
+        heroVideo: item.heroVideo || ''
       };
     }
 
@@ -84,7 +85,8 @@
       themes: item.themes || '',
       technical: item.technical || '',
       bandcampTracks: item.bandcampTracks || null,
-      shapeOrder: item.shapeOrder || null
+      shapeOrder: item.shapeOrder || null,
+      heroVideo: item.heroVideo || ''
     };
   }
 

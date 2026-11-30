@@ -39,6 +39,64 @@
       }
     },
     {
+      "id": "rijksakademie-open-studios-2026",
+      "title": "Rijksakademie Open Studios 2026",
+      "date": "19–22 November 2026",
+      "description": "Rijksakademie Open Studios 2026. Made the visuals for Mother's Calling, a performance by Chathuri Nissansala with Atharva Gupta, Dizzie Geetha, NisalaXKuvali and Ro Buur, performed on 19, 21 and 22 November.",
+      "location": "Amsterdam, NL",
+      "role": "Performance visuals (Mother's Calling)",
+      "venue": "Rijksakademie",
+      "images": [
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-1.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-2.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-3.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-4.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-5.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-6.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-7.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-8.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-9.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-10.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-11.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-12.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-13.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-14.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-15.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-16.webp",
+        "./assets/images/installations/mothers-calling-with-chathuri-nissansala/mothers-calling-17.webp"
+      ],
+      "videos": [
+        "./assets/video/mothers-calling-1.mp4",
+        "./assets/video/mothers-calling-2.mp4",
+        "./assets/video/mothers-calling-3.mp4",
+        "./assets/video/mothers-calling-4.mp4",
+        "./assets/video/mothers-calling-5.mp4",
+        "./assets/video/mothers-calling-6.mp4",
+        "./assets/video/mothers-calling-7.mp4",
+        "./assets/video/mothers-calling-8.mp4",
+        "./assets/video/mothers-calling-9.mp4"
+      ],
+      "heroVideo": "./assets/video/mothers-calling-4.mp4",
+      "shapeOrder": [
+        "portrait",
+        "square",
+        "landscape"
+      ],
+      "fullDescription": "My journey begins in the search for a language that builds a conversation around recovering the temporalities of a “haunting” being, whose ancestry has been erased, exiled, or extracted. How do these intergenerational conversations of belonging, healing, and kinship emerge as testimonies? How do they mediate past, present, and future? Can they pave a pathway through activation, reclamation, and resistance that could reshape an approach of weaponized speculative inquiry?\n\nA cosmological weaving of mapping, pluralistic parallels brings into creating a space for inquiry. Collective gatherings formulated through celebration and chanting reactivates a space that convenes upon erasures, togetherness, healing, dignity, and restitution as forms of queered sacrilege. These practices activate our bodies as conduits/vessels with the ancestral memories we carry that we have continuously forgotten.\n\nDrawing from Sri Lanka's healing and Nachchi (queer) communities' ancestral rituals, we find a commonality: the feeling of “not belonging” yet connecting through cosmic intervention of care, nurture, and love.\n\nWith Chathuri Nissansala, Atharva Gupta, Dizzie Geetha, NisalaXKuvali and Ro Buur. Visuals by Atharva Gupta.\n\nPerformed at Rijksakademie Open Studios 2026, Amsterdam, on 19, 21 and 22 November 2026.",
+      "urls": {
+        "links": [
+          {
+            "url": "https://rijksakademie.nl/nl/open-studios/2026/2026-11-19-mother-s-calling-performance-9",
+            "label": "Rijksakademie ↗"
+          },
+          {
+            "url": "./work/mothers-calling/",
+            "label": "Mother's Calling // with Chathuri Nissansala"
+          }
+        ]
+      }
+    },
+    {
       "id": "urban-arts-tour-2026",
       "title": "Urban Arts Tour: Work in Progress",
       "date": "7 November 2026",

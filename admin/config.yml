@@ -87,6 +87,7 @@ collections:
                 widget: list
                 required: false
                 field: { name: video, label: "Video URL or path", widget: string }
+              - { name: heroVideo, label: "Hero video (local path, shown above the images; also keep it in Videos)", widget: string, required: false }
               - name: bandcampTracks
                 label: "Bandcamp tracks"
                 label_singular: "Bandcamp track"
@@ -144,6 +145,7 @@ collections:
                 widget: list
                 required: false
                 field: { name: video, label: "Video URL or path", widget: string }
+              - { name: heroVideo, label: "Hero video (local path, shown above the images; also keep it in Videos)", widget: string, required: false }
               - name: urls
                 label: "Links"
                 widget: object
@@ -197,6 +199,7 @@ collections:
                 widget: list
                 required: false
                 field: { name: video, label: "Video URL or path", widget: string }
+              - { name: heroVideo, label: "Hero video (local path, shown above the images; also keep it in Videos)", widget: string, required: false }
               - name: urls
                 label: "Links"
                 widget: object
@@ -255,6 +258,7 @@ collections:
                 widget: list
                 required: false
                 field: { name: video, label: "Video URL or path", widget: string }
+              - { name: heroVideo, label: "Hero video (local path, shown above the images; also keep it in Videos)", widget: string, required: false }
               - name: urls
                 label: "Links"
                 widget: object
@@ -330,6 +334,7 @@ collections:
                 widget: list
                 required: false
                 field: { name: video, label: "Video URL or path", widget: string }
+              - { name: heroVideo, label: "Hero video (local path, shown above the images; also keep it in Videos)", widget: string, required: false }
               - name: urls
                 label: "Links"
                 widget: object

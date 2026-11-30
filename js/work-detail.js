@@ -166,6 +166,14 @@
       return { mediaItems: mediaItems };
     }
 
+    /* Optional heroVideo: full width above the image grid, skipped in the list below */
+    var heroVideo = item.heroVideo || '';
+    if (heroVideo) {
+      var heroFig = buildMediaFigure({ type: 'video', src: heroVideo }, item.title, 0, item);
+      heroFig.classList.add('work-page__figure--hero');
+      container.appendChild(heroFig);
+    }
+
     var strip = window.portfolioStrip;
     if (strip && item.images && item.images.length) {
       container.appendChild(strip.build(seriesFor(item), { variant: 'work', eagerCount: 3 }));
@@ -173,6 +181,7 @@
 
     mediaItems.forEach(function (mediaItem, index) {
       if (mediaItem.type === 'image' && strip) return;
+      if (heroVideo && mediaItem.type === 'video' && mediaItem.src === heroVideo) return;
       container.appendChild(buildMediaFigure(mediaItem, item.title, index, item));
     });
 

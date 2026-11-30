@@ -168,9 +168,20 @@ function splitRows(list, max) {
   return rows;
 }
 
+/* Optional heroVideo — mirrors renderWorkMediaStack in js/work-detail.js */
+function buildHeroVideoHtml(item) {
+  if (!item.heroVideo) return "";
+  return (
+    '<figure class="work-page__figure work-page__figure--video work-page__figure--hero"><video src="' +
+    escapeHtml(relativeAssetFromWorkPage(item.heroVideo)) +
+    '" controls loop playsinline preload="metadata"></video></figure>\n        '
+  );
+}
+
 function buildMediaStackHtml(item, title) {
+  var heroHtml = buildHeroVideoHtml(item);
   var images = Array.isArray(item.images) ? item.images : [];
-  if (images.length === 0) return "";
+  if (images.length === 0) return heroHtml;
   var label = title || "Untitled";
   var total = images.length;
   var index = 0;
@@ -223,6 +234,7 @@ function buildMediaStackHtml(item, title) {
     })
     .join("\n          ");
   return (
+    heroHtml +
     '<div class="media-grid" role="region" aria-label="' +
     escapeHtml(label) +
     ' images">\n          ' +

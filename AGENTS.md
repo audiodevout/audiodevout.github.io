@@ -77,6 +77,7 @@ Common fields across project types:
 | `fullDescription` | Long text — work page body when JS loads |
 | `images` | Array of paths like `"./assets/images/..."` |
 | `videos` | YouTube URLs or local `./assets/video/...` paths |
+| `heroVideo` | Optional local video path (normally also listed in `videos`): shown full width at the top of the work page media, above the image grid, and left out of the video list below. Static build + runtime both render it |
 | `youtubeDate` | `YYYYMMDD` — sorts TouchDesigner Tutorials newest first |
 | `urls.page` | If set, item **skips** auto work-page generation (external page, e.g. `./thesis/`) |
 | `urls.pdf`, `urls.link`, etc. | Extra links rendered on work detail; `urls.links` = `[{ url, label }]` for any number of extra links |
