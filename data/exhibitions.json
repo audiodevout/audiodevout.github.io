@@ -1,6 +1,44 @@
 {
   "items": [
     {
+      "id": "het-rumoer-9",
+      "title": "Het Rumoer #9",
+      "date": "27–29 November 2026",
+      "description": "Soundart expo at Zwembad, Travertijnstraat 12, Groningen, with a concert on 28 November. Showed Buzzing and Whining, from the Instruments for Becoming series, and performed the Gesture-Controlled Performance System for Slow Music.",
+      "location": "Groningen, NL",
+      "role": "Sound Installation + Performance",
+      "venue": "Zwembad",
+      "images": [
+        "./assets/images/exhibitions/het-rumoer-9/het-rumoer-9-poster.webp",
+        "./assets/images/exhibitions/het-rumoer-9/het-rumoer-9-zwembad.webp",
+        "./assets/images/exhibitions/het-rumoer-9/buzzing-and-whining.webp",
+        "./assets/images/exhibitions/het-rumoer-9/gesture-performance-het-rumoer-1.webp",
+        "./assets/images/exhibitions/het-rumoer-9/gesture-performance-het-rumoer-2.webp",
+        "./assets/images/exhibitions/het-rumoer-9/gesture-performance-het-rumoer-3.webp"
+      ],
+      "videos": [
+        "./assets/video/buzzing-and-whining-1.mp4",
+        "./assets/video/gesture-performance-het-rumoer-1.mp4",
+        "./assets/video/gesture-performance-het-rumoer-2.mp4",
+        "./assets/video/gesture-performance-het-rumoer-3.mp4",
+        "./assets/video/gesture-performance-het-rumoer-4.mp4",
+        "./assets/video/gesture-performance-het-rumoer-5.mp4"
+      ],
+      "fullDescription": "Het Rumoer #9 was a three-day soundart expo at Zwembad, Travertijnstraat 12, Groningen, from 27 to 29 November 2026, with a concert on 28 November.\n\nI showed Buzzing and Whining, part of the Instruments for Becoming series, and performed the Gesture-Controlled Performance System for Slow Music.\n\nWith work by Hamsterwoede, Eryn Bosma, Atharva Gupta, Tonio Rumoer, Johan Niemeijer, Brother Harm, Terbeschikkingstelling, Goatstain and Rob Grip.",
+      "urls": {
+        "links": [
+          {
+            "url": "./work/buzzing-and-whining/",
+            "label": "Buzzing and Whining"
+          },
+          {
+            "url": "./work/gesture-performance-system/",
+            "label": "Gesture-Controlled Performance System for Slow Music"
+          }
+        ]
+      }
+    },
+    {
       "id": "urban-arts-tour-2026",
       "title": "Urban Arts Tour: Work in Progress",
       "date": "7 November 2026",

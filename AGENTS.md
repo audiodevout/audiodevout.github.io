@@ -54,8 +54,8 @@ All portfolio content lives in JSON files. Each file wraps items in `{ "items": 
 
 | File | CMS collection | Maps to `portfolioData` | Used on |
 |---|---|---|---|
-| `data/installations.json` | Installations | `projects.installations` | Home list, work pages |
-| `data/performance.json` | Performance | `projects.performance` | Home list, work pages |
+| `data/installations.json` | Installations | `projects.installations` | Home list (Works group), work pages |
+| `data/performance.json` | Performance | `projects.performance` | Home list (Performance group), work pages |
 | `data/sound.json` | Sound | `projects.soundInstallations` | Home list (Sound group) |
 | `data/visual.json` | Visual & Tutorials | `projects.drawings` | Home list, gallery, work pages |
 | `data/writing.json` | Writing | `projects.writing` | Archive, work pages |
@@ -126,10 +126,13 @@ Profile-specific (`data/profile.json`):
 
 Order mirrors `scripts/generate-work-pages.js` → `buildHomeListHtml`:
 
-1. **Works** — `installations` + `performance`
-2. **Sound** — `soundInstallations`
-3. **Visual categories** — `drawings` grouped by `category`, excluding `"VISUAL RESEARCH"`
-4. TouchDesigner Tutorials sorted by `youtubeDate` desc
+1. **Works** — `installations`
+2. **Performance** — `performance`
+3. **Sound** — `soundInstallations`
+4. **Visual categories** — `drawings` grouped by `category`, excluding `"VISUAL RESEARCH"`
+5. TouchDesigner Tutorials sorted by `youtubeDate` desc
+
+Works and Performance are sorted newest first by `year` (ties keep data order); items with `hideFromHome: true` are left out. To move an item between the two groups, move it between `installations.json` and `performance.json` (its `id` and URL stay the same).
 
 Home is **list-only** (`#list-content`). Cross-document view transitions and Speculation Rules prerender are enabled site-wide via shared CSS and `<script type="speculationrules">` in page shells.
 

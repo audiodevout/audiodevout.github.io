@@ -661,14 +661,15 @@ function buildHomeListHtml() {
   var funProjects = sortNewestFirst(dedupeById(items(readJson(DATA_FILES.funProjects))));
   var archiveItems = sortNewestFirst(getArchiveItems());
 
-  var worksItems = sortNewestFirst(
-    installations.concat(performance).filter(function (item) {
-      return !item.hideFromHome;
-    })
-  );
+  function notHidden(item) {
+    return !item.hideFromHome;
+  }
+  var worksItems = sortNewestFirst(installations.filter(notHidden));
+  var performanceItems = sortNewestFirst(performance.filter(notHidden));
   var sections = [];
 
   if (worksItems.length) sections.push(buildListSectionHtml("Works", worksItems));
+  if (performanceItems.length) sections.push(buildListSectionHtml("Performance", performanceItems));
   if (sound.length) sections.push(buildListSectionHtml("Sound", sound));
 
   var visualGroups = sortVisualGroupsByYoutubeDate(groupByCategory(visual));

@@ -262,11 +262,17 @@
 
     var installations = dedupeById(data.projects.installations || []);
     var performance = dedupeById(data.projects.performance || []);
-    var worksItems = sortNewestFirst(installations.concat(performance).filter(function (item) { return !item.hideFromHome; }));
+    var notHidden = function (item) { return !item.hideFromHome; };
+    var worksItems = sortNewestFirst(installations.filter(notHidden));
+    var performanceItems = sortNewestFirst(performance.filter(notHidden));
     var drawings = dedupeById(data.projects.drawings || []);
     var soundItems = sortNewestFirst(dedupeById(data.projects.soundInstallations || []));
 
     addListGroup(listRoot, 'Works', worksItems);
+
+    if (performanceItems.length) {
+      addListGroup(listRoot, 'Performance', performanceItems);
+    }
 
     if (soundItems.length) {
       addListGroup(listRoot, 'Sound', soundItems);

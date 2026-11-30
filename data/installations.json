@@ -1,6 +1,35 @@
 {
   "items": [
     {
+      "id": "buzzing-and-whining",
+      "title": "Buzzing and Whining",
+      "category": "INSTRUMENTS FOR BECOMING",
+      "color": "saffron",
+      "year": "2026",
+      "description": "Electronics working at the edge of their limits: thread and sticks attached to a spinning motor trace helical shapes and symmetries, making a whirring sound that is dense and layered but very light.",
+      "fullDescription": "Electronics working at the edge of their limits. As the motor spins, the attached thread and sticks trace helical shapes and symmetries, and the whole thing makes a whirring sound that is dense and layered but very light.\n\nPart of the Instruments for Becoming series. Shown at Het Rumoer #9, Zwembad, Travertijnstraat 12, Groningen (27–29 November 2026).",
+      "images": [
+        "./assets/images/exhibitions/het-rumoer-9/buzzing-and-whining.webp"
+      ],
+      "videos": [
+        "./assets/video/buzzing-and-whining-1.mp4",
+        "./assets/video/buzzing-and-whining-2.mp4",
+        "./assets/video/buzzing-and-whining-3.mp4"
+      ],
+      "urls": {
+        "links": [
+          {
+            "url": "./work/instruments-for-becoming/",
+            "label": "Instruments for Becoming"
+          },
+          {
+            "url": "./work/het-rumoer-9/",
+            "label": "Het Rumoer #9"
+          }
+        ]
+      }
+    },
+    {
       "id": "nosignal",
       "title": "NoSignal",
       "category": "INSTALLATION",
@@ -76,52 +105,6 @@
       ]
     },
     {
-      "id": "efforts-in-displacement",
-      "title": "Efforts in Displacement",
-      "category": "VJ • FOUND FOOTAGE • LIVE VISUALS",
-      "color": "electric-lime",
-      "year": "2026",
-      "date": "2 October 2026",
-      "description": "A VJ project built from found footage and media.",
-      "fullDescription": "Efforts in Displacement is a VJ project built from found footage and media.",
-      "medium": "Live visuals, found footage, media",
-      "images": [
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-01.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-02.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-03.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-04.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-05.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-06.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-07.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-08.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-09.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-10.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-11.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-12.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-13.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-14.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-15.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-16.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-17.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-18.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-19.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-20.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-21.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-22.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-23.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-24.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-25.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-26.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-27.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-28.webp"
-      ],
-      "shapeOrder": [
-        "square",
-        "landscape",
-        "portrait"
-      ]
-    },
-    {
       "id": "road-paint",
       "title": "Road Paint",
       "category": "INTERACTIVE BROWSER WORK",
@@ -163,14 +146,23 @@
         "./assets/images/installations/instruments-for-becoming/rain-stick-4.webp",
         "./assets/images/installations/instruments-for-becoming/rain-stick-6.webp",
         "./assets/images/installations/instruments-for-becoming/spinny-sticks-1.webp",
-        "./assets/images/installations/instruments-for-becoming/spinny-sticks-2.webp"
+        "./assets/images/installations/instruments-for-becoming/spinny-sticks-2.webp",
+        "./assets/images/exhibitions/het-rumoer-9/buzzing-and-whining.webp"
       ],
       "videos": [
         "./assets/video/instruments-for-becoming-1.mp4",
         "https://youtu.be/SWMkYxuWrNE",
         "./assets/images/installations/instruments-for-becoming/instrumentsforbecoming_akerk_vid.mp4"
       ],
-      "youtubeDate": "20260122"
+      "youtubeDate": "20260122",
+      "urls": {
+        "links": [
+          {
+            "url": "./work/buzzing-and-whining/",
+            "label": "Buzzing and Whining"
+          }
+        ]
+      }
     },
     {
       "id": "spherepacker",
