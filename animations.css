@@ -18,11 +18,11 @@
   }
 
   ::view-transition-old(root) {
-    animation: page-out 0.35s var(--ease-out-expo) both;
+    animation: page-out 0.2s var(--ease-out-expo) both;
   }
 
   ::view-transition-new(root) {
-    animation: page-in 0.45s var(--ease-out-expo) both;
+    animation: page-in 0.26s var(--ease-out-expo) both;
   }
 
   ::view-transition-group(site-header) {

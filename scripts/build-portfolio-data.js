@@ -68,8 +68,11 @@ var printOutput =
 fs.writeFileSync(printOutFile, printOutput, "utf8");
 console.log("Wrote " + path.relative(root, printOutFile));
 
-/* Image dimensions — lets strips reserve width/height before images load */
+/* Media dimensions — lets strips and the work-page carousel reserve
+   width/height before images and videos load. Videos are measured as shown
+   (phone clips with a rotation flag come out portrait). */
 var imageSize = require("./lib/image-size");
+var videoSize = require("./lib/video-size");
 var sizesOutFile = path.join(root, "js", "imageSizes.parts.js");
 var sizes = {};
 var sizeMissing = 0;
@@ -87,8 +90,17 @@ function collectImages(value) {
       else sizeMissing++;
     });
   }
+  var videos = (Array.isArray(value.videos) ? value.videos : []).concat(value.heroVideo ? [value.heroVideo] : []);
+  videos.forEach(function (src) {
+    if (typeof src !== "string" || /^https?:\/\//i.test(src) || !/\.(mp4|m4v|mov)$/i.test(src)) return;
+    var rel = src.replace(/^\.?\//, "");
+    if (sizes[rel]) return;
+    var dims = videoSize(path.join(root, rel));
+    if (dims && dims[0] && dims[1]) sizes[rel] = dims;
+    else sizeMissing++;
+  });
   Object.keys(value).forEach(function (k) {
-    if (k !== "images") collectImages(value[k]);
+    if (k !== "images" && k !== "videos") collectImages(value[k]);
   });
 }
 
@@ -103,6 +115,6 @@ fs.writeFileSync(
   "utf8"
 );
 console.log(
-  "Wrote " + path.relative(root, sizesOutFile) + " (" + Object.keys(sizes).length + " images" +
+  "Wrote " + path.relative(root, sizesOutFile) + " (" + Object.keys(sizes).length + " images and videos" +
     (sizeMissing ? ", " + sizeMissing + " unreadable/missing" : "") + ")"
 );

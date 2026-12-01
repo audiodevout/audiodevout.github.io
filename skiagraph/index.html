@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skiagraph Slide Maker</title>
+  <link rel="stylesheet" href="app.css?v=77">
+  <link rel="stylesheet" href="skin.css?v=4">
+  <script>
+    // Dark is the default; the header switch remembers a choice for light paper.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("skiagraph.theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+    })();
+  </script>
+</head>
+<body class="is-empty view-result">
+  <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
+    <div class="splash-card">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Document SM-80 · operator's manual</p>
+          <h2 id="splashTitle">SKIAGRAPH</h2>
+          <p class="splash-sub">Slide maker for laser-cut acrylic in an 80-slot carousel</p>
+        </div>
+      </div>
+      <div class="splash-choices">
+        <button type="button" id="splashNormal"><span class="splash-n">Part A</span>Normal <small>Frames on one sheet, each with its own settings.</small></button>
+        <button type="button" id="splashSets"><span class="splash-n">Part B</span>Sets <small>Each image becomes a row of 10 slides zooming in. One SVG per row. Generate frames run their sequence along the row.</small></button>
+        <a id="splashDisc" href="disc.html" style="grid-column: 1 / -1"><span class="splash-n">Part C</span>Disc <small>One round piece with a shaft hole. Generated art fills the ring between an inner and outer padding.</small></a>
+      </div>
+      <p class="splash-foot"><span>2 mm cast acrylic · 49.5 mm holders</span><span>80 slots · 1 loop</span></p>
+    </div>
+  </div>
+  <script>
+    // Splash on open. index.html#normal or #sets skips it and opens that mode.
+    (function () {
+      var splash = document.getElementById("splash");
+      if (location.hash === "#normal" || location.hash === "#sets") splash.hidden = true;
+      document.getElementById("splashNormal").addEventListener("click", function () {
+        splash.hidden = true;
+        history.replaceState(null, "", "#normal");
+      });
+      // Sets is read once at start by app.js, so choosing it reloads the page.
+      document.getElementById("splashSets").addEventListener("click", function () {
+        history.replaceState(null, "", "#sets");
+        location.reload();
+      });
+    })();
+  </script>
+  <a class="skip-link visually-hidden" href="#content">Skip to preview</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-rotl" viewBox="0 0 16 16"><path d="M3.2 8.5a5 5 0 1 0 1.6-4.2"/><path d="M4.5 1.8v2.7h2.7"/></symbol>
+    <symbol id="i-rotr" viewBox="0 0 16 16"><path d="M12.8 8.5a5 5 0 1 1-1.6-4.2"/><path d="M11.5 1.8v2.7H8.8"/></symbol>
+    <symbol id="i-mirror" viewBox="0 0 16 16"><path d="M8 1.5v13" stroke-dasharray="1.6 1.6"/><path d="M5.8 4.2 2 8l3.8 3.8z"/><path d="m10.2 4.2 3.8 3.8-3.8 3.8z"/></symbol>
+    <symbol id="i-dup" viewBox="0 0 16 16"><rect x="5.2" y="5.2" width="8.3" height="8.3" rx="1.2"/><path d="M10.8 2.5H3.7a1.2 1.2 0 0 0-1.2 1.2v7.1"/></symbol>
+    <symbol id="i-replace" viewBox="0 0 16 16"><path d="M2.5 5.5h10l-2.6-2.6"/><path d="M13.5 10.5h-10l2.6 2.6"/></symbol>
+    <symbol id="i-remove" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+    <symbol id="i-list" viewBox="0 0 16 16"><path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  </svg>
+
+  <header class="chrome">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>SKIAGRAPH</h1>
+        <p class="tb-sub">slide maker for an 80-slot carousel</p>
+      </div>
+    </div>
+    <div class="tb-cell">
+      <div class="tb-stack">
+        <p class="tb-k">Document</p>
+        <p class="eyebrow">SM-80 / Normal</p>
+      </div>
+      <button type="button" id="modeSwitch" class="ghost small">Sets mode</button>
+    </div>
+    <div class="chrome-spacer"></div>
+    <div class="zoom-btns tb-cell" role="group" aria-label="View">
+      <button type="button" id="zoomOut" class="ghost" aria-label="Zoom out">−</button>
+      <span id="zoomPct">100%</span>
+      <button type="button" id="zoomIn" class="ghost" aria-label="Zoom in">+</button>
+      <button type="button" id="zoomFit" class="ghost">Fit</button>
+      <button type="button" id="zoomOne" class="ghost">100%</button>
+    </div>
+    <div class="tb-cell tb-stack">
+      <p class="tb-k">Bed time</p>
+      <p class="burn" id="burnTotal" title="Estimated laser time for the whole sheet. Set your speeds in the Job tab.">—</p>
+    </div>
+    <div class="exports tb-cell" role="group" aria-label="Download">
+      <button type="button" id="dlSvg">SVG</button>
+      <button type="button" id="dlBmp" class="ghost">BMP</button>
+      <button type="button" id="dlDxf" class="ghost">DXF</button>
+    </div>
+    <div class="tb-cell tb-theme">
+      <button type="button" id="themeBtn" class="ghost small">Light</button>
+    </div>
+    <div class="help">
+      <button type="button" id="helpBtn" class="ghost round" aria-expanded="false" aria-controls="helpPop" aria-label="Keyboard shortcuts">?</button>
+      <div class="popover" id="helpPop" hidden>
+        <p class="pop-title">Keys</p>
+        <dl class="keys">
+          <dt><kbd>Click</kbd></dt><dd>Select a frame, in the tray or on the sheet</dd>
+          <dt><kbd>Shift</kbd> click</dt><dd>Select a range</dd>
+          <dt><kbd>Ctrl</kbd> click</dt><dd>Add or drop one frame</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>A</kbd></dt><dd>Select all frames</dd>
+          <dt><kbd>R</kbd> · <kbd>Shift</kbd> <kbd>R</kbd></dt><dd>Rotate right · left</dd>
+          <dt><kbd>M</kbd></dt><dd>Mirror</dd>
+          <dt><kbd>D</kbd></dt><dd>Duplicate</dd>
+          <dt><kbd>Del</kbd></dt><dd>Remove</dd>
+          <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Line, Fill, Image</dd>
+          <dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo remove</dd>
+          <dt>Drag photo</dt><dd>Move it in its window (selected frames)</dd>
+          <dt>Scroll photo</dt><dd>Zoom it in its window</dd>
+          <dt>Drag a label</dt><dd>Change its number; Shift for fine steps</dd>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="side" aria-label="Carousel and sources">
+      <section class="side-sec car" aria-labelledby="carTitle">
+        <h2 class="side-h" id="carTitle"><span class="tab-n" aria-hidden="true">A</span>Carousel</h2>
+        <div class="car-box" id="carDialBox"></div>
+        <dl class="car-specs">
+          <div><dt>Frames</dt><dd id="carFrames">0</dd></div>
+          <div><dt>Slots used</dt><dd id="carUsed">0 / 80</dd></div>
+          <div id="carEmptyRow"><dt id="carEmptyK">Empty slots</dt><dd id="carEmpty">80</dd></div>
+          <div><dt><label for="carDwell">Dwell</label></dt><dd class="car-dwell"><input id="carDwell" type="number" min="1" max="60" step="0.5" value="5" inputmode="decimal"><span class="unit">s</span></dd></div>
+          <div><dt>Full loop</dt><dd id="carLoop">—</dd></div>
+        </dl>
+      </section>
+      <section class="side-sec" aria-labelledby="addTitle">
+        <h2 class="side-h" id="addTitle"><span class="tab-n" aria-hidden="true">B</span>Add stills</h2>
+        <label class="side-drop" id="sideDrop" for="file" tabindex="0" role="button">Drop stills or SVGs here, or click to choose<small>PNG · JPG · WebP · SVG · saved .json</small></label>
+      </section>
+      <section class="side-sec gen-dock" id="genMenu" aria-labelledby="genTitle">
+        <h2 class="side-h" id="genTitle"><span class="tab-n" aria-hidden="true">C</span>Generate slides</h2>
+        <p class="section-note">Each new frame gets its own seed. In Sets every frame is a row of slides; raise Sheets in the Sheet tab for longer rows.</p>
+        <div class="field">
+          <label for="genCount">Frames</label>
+          <input id="genCount" type="number" min="1" max="80" step="1" value="1" inputmode="numeric">
+        </div>
+        <div class="gen-presets" id="genPresets"></div>
+      </section>
+    </aside>
+
+    <main id="content" class="stage" tabindex="-1">
+      <h2 class="visually-hidden">Preview</h2>
+      <div class="stage-bar">
+        <p class="status" id="status" role="status" aria-atomic="true">Import a still. Calibration needs no file.</p>
+        <div class="viewmodes seg" role="radiogroup" aria-label="Preview shows">
+          <label class="choice" title="What the laser will do"><input type="radio" name="view" value="result" checked> Result</label>
+          <label class="choice" title="The photo, faded under the lines"><input type="radio" name="view" value="photo"> Photo</label>
+          <label class="choice" title="The grey image after your tone settings — what Line, Fill and Image read"><input type="radio" name="view" value="tone"> Tone</label>
+          <label class="choice" title="Edge strength. Orange passes Detail and becomes lines"><input type="radio" name="view" value="edges"> Edges</label>
+          <label class="choice" title="Photo on the left, result on the right"><input type="radio" name="view" value="split"> Split</label>
+        </div>
+        <input type="range" id="splitPos" class="split-pos" min="5" max="95" value="50" aria-label="Split position" hidden>
+        <p id="sheetInfo" aria-live="polite">Ready</p>
+      </div>
+      <div class="viewport" id="viewport" tabindex="0" aria-label="Sheet preview. Scroll or press plus and minus to zoom, zero to fit. Drag to pan. Click a slide to select it. Drag a selected photo to move it in its window, scroll on it to zoom it.">
+        <label class="empty-hint" for="file">Drop stills or SVGs here, or click to add. Generate is in the tray.</label>
+        <div id="preview"></div>
+        <div class="loupe" id="loupe" hidden aria-hidden="true"><canvas width="168" height="168"></canvas><span id="loupeLabel"></span></div>
+      </div>
+      <section class="result-card" id="sec-stats" aria-label="Result for the selected frame">
+        <p class="stats-title" id="statsTitle">Result</p>
+        <p class="stats-line" id="statsLine">—</p>
+        <canvas id="statsChart" class="stats-chart" width="320" height="56" role="img" aria-label="Stroke lengths, short to long. The red line is Min stroke."></canvas>
+      </section>
+    </main>
+
+    <aside class="inspector" aria-label="Settings">
+      <div class="tabs" role="tablist" aria-label="Settings">
+        <button type="button" id="tab-slide" role="tab" aria-selected="true" aria-controls="panel-slide" tabindex="0"><span class="tab-n" aria-hidden="true">01</span>Frame</button>
+        <button type="button" id="tab-sheet" role="tab" aria-selected="false" aria-controls="panel-sheet" tabindex="-1"><span class="tab-n" aria-hidden="true">02</span>Sheet</button>
+        <button type="button" id="tab-job" role="tab" aria-selected="false" aria-controls="panel-job" tabindex="-1"><span class="tab-n" aria-hidden="true">03</span>Job</button>
+      </div>
+
+      <form id="controls" autocomplete="off">
+        <div id="panel-slide" class="tab-panel" role="tabpanel" aria-labelledby="tab-slide">
+          <div class="frame-head">
+            <canvas id="headThumb" class="head-thumb" width="96" height="64" aria-hidden="true"></canvas>
+            <div class="frame-title">
+              <p id="scopeName">New frames</p>
+              <p id="scopeSub" class="sub">Settings for the next import</p>
+            </div>
+            <div class="frame-actions" role="group" aria-label="Frame settings">
+              <button type="button" id="applyAll" class="ghost small" title="Give every frame these settings">Apply to all</button>
+              <button type="button" id="copyLook" class="ghost small" title="Copy these settings">Copy</button>
+              <button type="button" id="pasteLook" class="ghost small" disabled title="Paste copied settings onto the selected frames">Paste</button>
+              <button type="button" id="resetLook" class="ghost small" title="Back to your saved default, or the factory settings">Reset</button>
+              <button type="button" id="saveDefault" class="ghost small" title="New imports start with these settings">Save as default</button>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <fieldset class="control-block img-only" data-key="art">
+              <legend>Mode</legend>
+              <div class="seg" role="radiogroup" aria-label="Layer mode">
+                <label class="choice" for="art-trace" title="Trace contours as score lines"><input id="art-trace" name="art" type="radio" value="trace" checked> Line</label>
+                <label class="choice" for="art-hatch" title="Hatch scan inside the window"><input id="art-hatch" name="art" type="radio" value="hatch"> Fill</label>
+                <label class="choice" for="art-dither" title="1-bit bitmap scan"><input id="art-dither" name="art" type="radio" value="dither"> Image</label>
+              </div>
+            </fieldset>
+            <fieldset class="control-block" data-key="place">
+              <legend>Place</legend>
+              <div class="seg" role="radiogroup" aria-label="Placement">
+                <label class="choice" for="place-fit" title="Whole still visible, letterboxed"><input id="place-fit" name="place" type="radio" value="fit"> Fit</label>
+                <label class="choice" for="place-fill" title="Cover the window and crop"><input id="place-fill" name="place" type="radio" value="fill" checked> Cover</label>
+                <label class="choice" for="place-expand" title="Stretch to 36×24 mm"><input id="place-expand" name="place" type="radio" value="expand"> Stretch</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <p class="mixed-hint img-only">The selected frames use different modes. Pick one to set them all.</p>
+
+          <div class="param-grid">
+            <fieldset class="section img-only" id="sec-edges">
+              <legend><span class="when-line">Edges</span><span class="when-not-line">Tone</span></legend>
+              <div class="field when-line" data-key="edgeDetail">
+                <label for="edgeDetail" data-scrub title="Higher picks up finer edges. Hover to see the edge map.">Detail</label>
+                <input id="edgeDetail" type="range" min="0" max="1000" step="1" value="259" aria-valuetext="1">
+                <label class="visually-hidden" for="edgeDetailN">Detail value</label>
+                <input id="edgeDetailN" type="number" min="0.05" max="100" step="0.01" value="1">
+              </div>
+              <div class="field when-line" data-key="lineLengthMm">
+                <label for="minLineMm" data-scrub title="Joins broken pieces whose ends are closer than this (mm). Hover to see open ends.">Join gap</label>
+                <input id="minLineMm" type="range" min="0" max="1000" step="1" value="280" aria-valuetext="0.35">
+                <label class="visually-hidden" for="minLineMmN">Join gap in mm</label>
+                <input id="minLineMmN" type="number" min="0" max="8" step="0.05" value="0.35">
+              </div>
+              <div class="field when-line" data-key="lineSmooth">
+                <label for="lineSmooth" data-scrub title="Round corners after joining">Smooth</label>
+                <input id="lineSmooth" type="range" min="0" max="20" step="0.1" value="2" aria-valuetext="2">
+                <label class="visually-hidden" for="lineSmoothN">Smooth value</label>
+                <input id="lineSmoothN" type="number" min="0" max="20" step="0.1" value="2">
+              </div>
+              <div class="field" data-key="contrast">
+                <label for="contrast" data-scrub>Contrast</label>
+                <input id="contrast" type="range" min="0" max="1000" step="1" value="520" aria-valuetext="1">
+                <label class="visually-hidden" for="contrastN">Contrast value</label>
+                <input id="contrastN" type="number" min="0" max="20" step="0.01" value="1">
+              </div>
+              <div class="field" data-key="brightness">
+                <label for="brightness" data-scrub title="−1 darker … +1 lighter">Brightness</label>
+                <input id="brightnessR" type="range" min="-1" max="1" step="0.01" value="0" aria-label="Brightness slider">
+                <input id="brightness" type="number" min="-1" max="1" step="0.05" value="0">
+              </div>
+              <div class="hist-wrap">
+                <canvas id="hist" class="hist" width="320" height="76" role="img" aria-label="Histogram of the selected photo: grey bars are the photo, the violet line is the result after tone settings. Drag the handles to set black, mid-tone and white."></canvas>
+                <div class="field-trio">
+                  <div class="mini" data-key="black">
+                    <label for="levelBlack" data-scrub title="Input level that becomes full black (0–1). Drag the left handle.">Black</label>
+                    <input id="levelBlack" type="number" min="0" max="1" step="0.01" value="0">
+                  </div>
+                  <div class="mini" data-key="gamma">
+                    <label for="gamma" data-scrub title="Mid-tones: above 1 lighter, below 1 darker. Drag the middle handle.">Gamma</label>
+                    <input id="gamma" type="number" min="0.2" max="5" step="0.05" value="1">
+                  </div>
+                  <div class="mini" data-key="white">
+                    <label for="levelWhite" data-scrub title="Input level that becomes full white (0–1). Drag the right handle.">White</label>
+                    <input id="levelWhite" type="number" min="0" max="1" step="0.01" value="1">
+                  </div>
+                </div>
+              </div>
+              <label class="toggle" for="invert" data-key="invert"><input id="invert" type="checkbox"> Invert</label>
+            </fieldset>
+
+            <fieldset class="section when-line img-only" id="sec-cleanup">
+              <legend>Cleanup</legend>
+              <div class="field" data-key="traceRes">
+                <label for="traceRes" title="How finely the photo is read for edges. Auto follows the photo's own resolution.">Resolution</label>
+                <select id="traceRes" class="span-2">
+                  <option value="auto" selected>Auto</option>
+                  <option value="0.02">0.02 mm · fine</option>
+                  <option value="0.03">0.03 mm</option>
+                  <option value="0.04">0.04 mm</option>
+                  <option value="0.06">0.06 mm · fast</option>
+                </select>
+              </div>
+              <div class="field" data-key="traceBlur">
+                <label for="traceBlur" title="Extra blur before finding edges">Blur</label>
+                <select id="traceBlur" class="span-2">
+                  <option value="0" selected>Off</option>
+                  <option value="1">Light</option>
+                  <option value="2">Medium</option>
+                  <option value="3">Heavy</option>
+                </select>
+              </div>
+              <div class="field" data-key="traceSimplify">
+                <label for="traceSimplify" data-scrub title="Higher keeps fewer points. Hover to see the points.">Simplify</label>
+                <input id="traceSimplify" type="number" min="0.05" max="1.5" step="0.05" value="0.45" class="span-2">
+              </div>
+              <div class="field" data-key="traceMinMm">
+                <label for="traceMinMm" data-scrub title="Drop strokes shorter than this. Hover to see what is dropped.">Min stroke</label>
+                <input id="traceMinMm" type="number" min="0" max="1.5" step="0.02" value="0.12">
+                <span class="unit">mm</span>
+              </div>
+            </fieldset>
+
+            <fieldset class="section when-fill img-only" id="sec-hatch">
+              <legend>Hatch</legend>
+              <div class="field" data-key="hatchMm">
+                <label for="hatchMm" data-scrub title="Space between hatch lines. Hover for a close-up.">Interval</label>
+                <input id="hatchMm" type="number" min="0.04" max="0.6" step="0.01" value="0.12">
+                <span class="unit">mm</span>
+              </div>
+            </fieldset>
+
+            <fieldset class="section when-image img-only" id="sec-scan">
+              <legend>Scan</legend>
+              <div class="field" data-key="mmPerDot">
+                <label for="mmPerDot" data-scrub title="Bitmap dot spacing. Smaller is denser. Hover for a close-up.">Spacing</label>
+                <input id="mmPerDot" type="number" min="0.02" max="0.2" step="0.01" value="0.05">
+                <span class="unit">mm</span>
+              </div>
+              <div class="field" data-key="dither">
+                <span class="lbl">Dither</span>
+                <div class="seg span-2" role="radiogroup" aria-label="Dither">
+                  <label class="choice" for="dither-floyd" title="Floyd–Steinberg"><input id="dither-floyd" name="dither" type="radio" value="floyd" checked> FS</label>
+                  <label class="choice" for="dither-atk" title="Atkinson"><input id="dither-atk" name="dither" type="radio" value="atkinson"> Atkinson</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="section" id="sec-frame">
+              <legend>Frame</legend>
+              <div class="field-pair rotate-pair">
+                <div class="mini" data-key="rotate">
+                  <label for="rotate" title="Added to the automatic portrait turn">Rotate</label>
+                  <select id="rotate">
+                    <option value="0">0°</option>
+                    <option value="90">90°</option>
+                    <option value="180">180°</option>
+                    <option value="270">270°</option>
+                  </select>
+                </div>
+                <div class="mini" data-key="tilt">
+                  <label for="tilt" data-scrub title="Fine angle in degrees, on top of Rotate">Tilt</label>
+                  <input id="tilt" type="number" min="-45" max="45" step="0.5" value="0">
+                </div>
+              </div>
+              <div class="toggles">
+                <label class="toggle" for="flipH" data-key="flipH"><input id="flipH" type="checkbox"> Mirror X</label>
+                <label class="toggle" for="flipV" data-key="flipV"><input id="flipV" type="checkbox"> Mirror Y</label>
+              </div>
+              <div class="field" data-key="padding">
+                <label for="padding" data-scrub title="Inset from the window edge">Offset</label>
+                <input id="padding" type="number" min="0" max="4" step="0.1" value="0">
+                <span class="unit">mm</span>
+              </div>
+              <div class="field crop-field">
+                <label for="cropZoom" data-scrub title="Drag the photo on the sheet to move it; scroll on it to zoom.">Zoom</label>
+                <input id="cropZoom" type="number" min="20" max="1000" step="5" placeholder="—" disabled>
+                <button type="button" id="cropReset" class="ghost small" disabled title="Centre and 100%">Reset</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="section gen-only" id="sec-gen" aria-label="Generate"></fieldset>
+
+            <fieldset class="section" id="sec-zoompoint">
+              <legend>Zoom point</legend>
+              <canvas id="setPicker" class="set-picker" width="360" height="240" aria-label="Slide 1 of the selected row. Click or drag to choose the point the row zooms into. The boxes show what the later slides frame; red is the last slide."></canvas>
+              <div class="field">
+                <label for="setCount" title="How many slides this image zooms through (1–60). Each image can have its own count.">Slides</label>
+                <input id="setCount" type="number" min="1" max="60" step="1" value="10" inputmode="numeric" class="span-2">
+              </div>
+              <div class="field">
+                <label for="setDepth" title="How far the last slide is zoomed in. The slides step evenly.">Last slide</label>
+                <input id="setDepth" type="range" min="1" max="40" step="0.5" value="10">
+                <output id="setDepthOut" for="setDepth">10×</output>
+              </div>
+            </fieldset>
+
+          </div>
+        </div>
+
+        <div id="panel-sheet" class="tab-panel" role="tabpanel" aria-labelledby="tab-sheet" hidden>
+          <fieldset class="section" id="sec-layout">
+            <legend>Layout</legend>
+            <div class="field">
+              <label for="slides">Copies</label>
+              <input id="slides" type="number" min="1" max="99" value="1" inputmode="numeric" class="span-2" aria-describedby="sheetHint">
+            </div>
+            <div class="field">
+              <label for="columns">Columns</label>
+              <input id="columns" type="number" min="1" max="99" value="1" inputmode="numeric" class="span-2">
+            </div>
+            <p class="section-note" id="sheetHint">1 × 49.8 mm holder</p>
+          </fieldset>
+          <fieldset class="section" id="sec-acrylic">
+            <legend>Acrylic sheet (mm)</legend>
+            <div class="field-pair">
+              <div class="mini"><label for="sheetW" title="Width of your acrylic piece in mm. Empty = no limit.">Width</label><input id="sheetW" type="number" min="0" max="2000" step="1" placeholder="none" inputmode="decimal"></div>
+              <div class="mini"><label for="sheetH" title="Height of your acrylic piece in mm. Empty = no limit.">Height</label><input id="sheetH" type="number" min="0" max="2000" step="1" placeholder="none" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+              <label for="sheetMargin" title="Clear border kept at the sheet edge">Margin</label>
+              <input id="sheetMargin" type="number" min="0" max="50" step="0.1" value="2" inputmode="decimal">
+              <span class="unit">mm</span>
+            </div>
+            <div class="field sets-only">
+              <label for="sheetCount" title="How many pieces of this size you have">Sheets</label>
+              <input id="sheetCount" type="number" min="1" max="20" step="1" value="1" inputmode="numeric">
+              <span class="unit">pcs</span>
+            </div>
+            <div class="toggles sets-only">
+              <label class="toggle" for="fitSets" title="Every image gets the same number of slides, as many as the sheets (and the 80-slot carousel) hold"><input id="fitSets" type="checkbox" checked> Equal sets fill the sheets</label>
+            </div>
+            <p class="section-note" id="acrylicHint"></p>
+          </fieldset>
+          <fieldset class="section" id="sec-output">
+            <legend>Output</legend>
+            <div class="field">
+              <label for="hairMm" data-scrub title="Written into the SVG">Stroke</label>
+              <input id="hairMm" type="number" min="0.01" max="1" step="0.01" value="0.1" inputmode="decimal">
+              <span class="unit">mm</span>
+            </div>
+          </fieldset>
+          <fieldset class="section" id="sec-preview">
+            <legend>Preview</legend>
+            <div class="field">
+              <label for="previewHairMm" data-scrub title="Screen only. Does not change the file.">Display</label>
+              <input id="previewHairMm" type="number" min="0.01" max="1" step="0.01" value="0.01" inputmode="decimal">
+              <span class="unit">mm</span>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="panel-job" class="tab-panel" role="tabpanel" aria-labelledby="tab-job" hidden>
+          <fieldset class="section" id="sec-guides">
+            <legend>Guides</legend>
+            <div class="toggles">
+              <label class="toggle" for="showGuides"><input id="showGuides" type="checkbox" checked> Show</label>
+              <label class="toggle" for="guidesInFile"><input id="guidesInFile" type="checkbox" checked> Output guides</label>
+              <label class="toggle" for="orientMark"><input id="orientMark" type="checkbox" checked> Registration</label>
+              <label class="toggle" for="scoreOnly"><input id="scoreOnly" type="checkbox"> Score only</label>
+            </div>
+          </fieldset>
+          <fieldset class="section" id="sec-checks">
+            <legend>Checks</legend>
+            <div class="actions">
+              <button type="button" id="calib" class="ghost">Calibration</button>
+              <button type="button" id="matrix" class="ghost">Interval test</button>
+            </div>
+          </fieldset>
+          <fieldset class="section" id="sec-speeds">
+            <legend>Laser speeds for the time estimate</legend>
+            <div class="field-pair">
+              <div class="mini"><label for="speedScore" data-scrub>Score</label><input id="speedScore" type="number" min="1" max="1000" step="1" value="20"></div>
+              <div class="mini"><label for="speedCut" data-scrub>Cut</label><input id="speedCut" type="number" min="0.5" max="500" step="0.5" value="8"></div>
+            </div>
+            <div class="field-pair">
+              <div class="mini"><label for="speedEngrave" data-scrub>Engrave</label><input id="speedEngrave" type="number" min="1" max="2000" step="5" value="150"></div>
+              <div class="mini"><label for="speedTravel" data-scrub>Travel</label><input id="speedTravel" type="number" min="1" max="2000" step="10" value="200"></div>
+            </div>
+            <p class="section-note">mm/s. A rough estimate from path length, travel and bitmap rows; your machine's acceleration adds time.</p>
+          </fieldset>
+        </div>
+        <button type="submit" class="visually-hidden">Preview</button>
+      </form>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" hidden>
+    <span id="toastMsg" role="status"></span>
+    <button type="button" id="undo" hidden>Undo</button>
+  </div>
+
+  <footer class="filmstrip" id="tray" data-size="s" data-view="grid">
+    <div class="tray-bar">
+      <div class="tray-grip" id="trayGrip" role="separator" aria-orientation="horizontal" aria-label="Resize tray. Up and down arrows change the height, Home resets it." tabindex="0"></div>
+      <span class="tray-cap" aria-hidden="true">Tray</span>
+      <p class="tray-sel" id="traySel"><span id="dropLabel">No frames</span><span id="selCount"></span></p>
+      <button type="button" class="ghost small" id="selectAll" disabled>Select all</button>
+      <div class="tray-views">
+        <div class="seg size-seg" role="group" aria-label="Thumbnail size">
+          <button type="button" data-size="s" aria-pressed="true" aria-label="Small thumbnails">S</button>
+          <button type="button" data-size="m" aria-pressed="false" aria-label="Medium thumbnails">M</button>
+          <button type="button" data-size="l" aria-pressed="false" aria-label="Large thumbnails">L</button>
+        </div>
+        <button type="button" class="ghost icon" id="trayList" aria-pressed="false" aria-label="List view" title="List view"><svg><use href="#i-list"/></svg></button>
+        <button type="button" class="ghost icon" id="trayCollapse" aria-expanded="true" aria-controls="trayBody" aria-label="Hide tray" title="Hide tray"><svg><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="tray-body" id="trayBody">
+      <ul class="clips" id="clips" role="list" aria-label="Frames"></ul>
+    </div>
+    <input id="file" class="visually-hidden" type="file" accept="image/*,.svg,.json" multiple tabindex="-1" aria-hidden="true">
+    <input id="replaceFile" type="file" accept="image/*,.svg,.json" hidden>
+  </footer>
+
+  <script src="laser.js?v=64"></script>
+  <script src="gen/fonts.js?v=2"></script>
+  <script src="gen/core.js?v=2"></script>
+  <script src="gen/text.js?v=2"></script>
+  <script src="gen/combine.js?v=2"></script>
+  <script src="gen/geometric.js?v=2"></script>
+  <script src="gen/waves.js?v=2"></script>
+  <script src="gen/physics.js?v=2"></script>
+  <script src="gen/organic.js?v=2"></script>
+  <script src="gen/textures.js?v=1"></script>
+  <script src="gen/diagram.js?v=3"></script>
+  <script src="gen/presets.js?v=4"></script>
+  <script src="gen/ui.js?v=4"></script>
+  <script src="manual.js?v=1"></script>
+  <script src="app.js?v=80"></script>
+</body>
+</html>

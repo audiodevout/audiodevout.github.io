@@ -203,6 +203,18 @@
 
   /* ---------- Home list view (minimal rows) ---------- */
 
+  function slugify(text) {
+    return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+
+  /* Subsites (thesis, extensions) and other sites get a small marker so it is clear the row leaves the portfolio */
+  function destinationMark(href) {
+    if (!href) return '';
+    if (/^https?:\/\//i.test(href)) return 'external';
+    if (href.indexOf('work/') === -1) return 'site';
+    return '';
+  }
+
   function createListItem(item) {
     if (!item) return null;
 
@@ -211,10 +223,20 @@
     link.href = workHref(item);
     link.dataset.id = item.id || '';
 
-    var title = document.createElement('h3');
+    var title = document.createElement('span');
     title.className = 'work-list__title';
     title.textContent = item.title || '';
     link.appendChild(title);
+
+    var mark = destinationMark(link.getAttribute('href'));
+    if (mark) {
+      var tag = document.createElement('span');
+      tag.className = 'work-list__mark';
+      tag.textContent = mark === 'external' ? '↗' : 'site ↗';
+      tag.setAttribute('aria-label', mark === 'external' ? '(external site)' : '(separate site)');
+      title.appendChild(document.createTextNode(' '));
+      title.appendChild(tag);
+    }
 
     var listThumb = firstImage(item);
     if (listThumb) {
@@ -231,24 +253,43 @@
     if (!listRoot || !items || items.length === 0) return;
     var group = document.createElement('section');
     group.className = 'work-list__group';
-    if (opts && opts.id) group.id = opts.id;
+    group.id = (opts && opts.id) || slugify(heading);
 
     var h = document.createElement('h2');
-    h.className = 'work-list__group-label reveal';
+    h.className = 'work-list__group-label';
     h.textContent = heading;
     h.dataset.count = String(items.length);
     group.appendChild(h);
 
-    items.forEach(function (item, index) {
+    items.forEach(function (item) {
       var row = createListItem(item);
-      if (row) {
-        row.classList.add('reveal');
-        row.style.setProperty('--i', Math.min(index + 1, 10));
-        group.appendChild(row);
-      }
+      if (row) group.appendChild(row);
     });
 
     listRoot.appendChild(group);
+  }
+
+  /* Jump row: one link per group, with its count */
+  function buildJumpRow(listRoot) {
+    var groups = listRoot.querySelectorAll('.work-list__group');
+    if (groups.length < 2) return null;
+    var nav = document.createElement('nav');
+    nav.className = 'work-list__jump';
+    nav.setAttribute('aria-label', 'Sections on this page');
+    groups.forEach(function (group) {
+      var label = group.querySelector('.work-list__group-label');
+      var a = document.createElement('a');
+      a.href = '#' + group.id;
+      a.textContent = label ? label.textContent : group.id;
+      if (label && label.dataset.count) {
+        var n = document.createElement('span');
+        n.className = 'work-list__jump-count';
+        n.textContent = label.dataset.count;
+        a.appendChild(n);
+      }
+      nav.appendChild(a);
+    });
+    return nav;
   }
 
   function renderListSection() {
@@ -561,12 +602,19 @@
         entry.className = 'cv-row';
         var title = document.createElement('p');
         title.className = 'cv-row__title';
+        // Four columns, same as Work: period | degree | school | city
         title.textContent = row.degree || '';
         entry.appendChild(title);
-        var meta = document.createElement('p');
-        meta.className = 'cv-row__meta';
-        meta.textContent = (row.institution || '') + (row.location ? ' · ' + row.location : '');
-        entry.appendChild(meta);
+        var org = document.createElement('p');
+        org.className = 'cv-row__org';
+        org.textContent = row.institution || '';
+        entry.appendChild(org);
+        if (row.location) {
+          var meta = document.createElement('p');
+          meta.className = 'cv-row__meta';
+          meta.textContent = row.location;
+          entry.appendChild(meta);
+        }
         var period = document.createElement('p');
         period.className = 'cv-row__period';
         period.textContent = row.period || '';
@@ -589,8 +637,12 @@
         entry.className = 'cv-row';
         var title = document.createElement('p');
         title.className = 'cv-row__title';
-        title.textContent = (job.title || '') + (job.company ? ' · ' + job.company : '');
+        title.textContent = job.title || '';
         entry.appendChild(title);
+        var org = document.createElement('p');
+        org.className = 'cv-row__org';
+        org.textContent = job.company || '';
+        entry.appendChild(org);
         if (job.location) {
           var meta = document.createElement('p');
           meta.className = 'cv-row__meta';

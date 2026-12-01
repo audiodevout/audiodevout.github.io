@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,12 +105,12 @@
         {{META_HTML}}
       </header>
 
-      <div class="work-page__intro" data-work-body-host>
-        <p class="work-page__description text-plate">{{DESCRIPTION}}</p>
-      </div>
-
       <div class="work-page__media-stack" data-work-media-host>
         {{MEDIA_STACK_HTML}}
+      </div>
+
+      <div class="work-page__intro" data-work-body-host>
+        <p class="work-page__description text-plate">{{DESCRIPTION}}</p>
       </div>
     </article>
   </main>
@@ -125,7 +126,7 @@
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>

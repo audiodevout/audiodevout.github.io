@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,18 +105,17 @@
         <p class="work-page__meta">June 2025 · KEL-30 · Haren, NL</p>
       </header>
 
-      <div class="work-page__intro" data-work-body-host>
-        <p class="work-page__description text-plate">Group show on perception and reactive environments. Rain Reminders (Instruments for Becoming) installed as a motor-driven, audience-responsive kinetic work.</p>
+      <div class="work-page__media-stack" data-work-media-host>
+        <section class="carousel carousel--single" data-carousel data-sig="5nci47" aria-roledescription="carousel" aria-label="Nervous Systems, media">
+          <div class="carousel__track" tabindex="0" aria-label="Nervous Systems, 1 item">
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="1 of 1, image" style="--ar: 0.7071"><img src="../../assets/images/exhibitions/nervous-systems/nervous-system-1.webp" alt="Nervous Systems" width="3508" height="4961" loading="eager" fetchpriority="high" decoding="async" /></figure>
+          </div>
+          <div class="carousel__bar" hidden><button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button><p class="carousel__count"><span data-current>01</span> / 01</p><button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button><span class="carousel__progress" aria-hidden="true"><span></span></span></div>
+        </section>
       </div>
 
-      <div class="work-page__media-stack" data-work-media-host>
-        <div class="media-grid" role="region" aria-label="Nervous Systems images">
-          <div class="media-grid__group media-grid__group--portrait">
-            <ul class="media-grid__row" style="--sum: 0.7071">
-              <li class="media-grid__item" style="--ar: 0.7071"><button type="button" class="media-grid__btn" aria-label="Open Nervous Systems fullscreen"><img src="../../assets/images/exhibitions/nervous-systems/nervous-system-1.webp" alt="Nervous Systems" width="3508" height="4961" loading="eager" decoding="async" /></button></li>
-            </ul>
-          </div>
-        </div>
+      <div class="work-page__intro" data-work-body-host>
+        <p class="work-page__description text-plate">Group show on perception and reactive environments. Rain Reminders (Instruments for Becoming) installed as a motor-driven, audience-responsive kinetic work.</p>
       </div>
     </article>
   </main>
@@ -131,7 +131,7 @@
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>

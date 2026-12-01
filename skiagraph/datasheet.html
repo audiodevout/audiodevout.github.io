@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skiagraph Slide Maker — Datasheet SM-80</title>
+<!-- Source for assets/documents/skiagraph-slide-maker-datasheet.pdf. Print to A4 PDF with backgrounds on. -->
+<style>
+  @font-face { font-family: "Schibsted"; src: url("fonts/schibsted-grotesk-var.woff2") format("woff2"); font-weight: 400 900; }
+  @font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "DM Mono"; src: url("fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; }
+  @page { size: A4; margin: 0; }
+  :root {
+    --paper: #ece7db; --raise: #f4f0e6; --ink: #16161a; --muted: #5a554c;
+    --line: #c9c1b0; --cut: #c8261e; --score: #1f45b0; --gen: #2e6b2e; --mark: #f2d04b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); color: var(--ink); font-family: "Schibsted", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 14mm 14mm 12mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  .mono { font-family: "DM Mono", monospace; }
+  .eyebrow { font-family: "DM Mono", monospace; font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+  /* masthead */
+  .mast { display: grid; grid-template-columns: 15mm 1fr auto; gap: 5mm; align-items: center; border: 1.2pt solid var(--ink); padding: 5mm 6mm; background: var(--raise); box-shadow: 2.2mm 2.2mm 0 var(--ink); }
+  .mark { width: 13mm; height: 10mm; border: 1.2pt solid var(--ink); display: grid; place-items: center; }
+  .mark span { width: 8mm; height: 5mm; background: var(--cut); }
+  h1 { font-weight: 900; font-size: 40pt; letter-spacing: -.01em; line-height: .9; margin-top: 1.5mm; }
+  .sub { font-size: 11pt; margin-top: 2mm; }
+  .docno { text-align: right; font-family: "DM Mono", monospace; font-size: 8pt; line-height: 1.6; }
+  .docno b { display: block; font-size: 14pt; font-weight: 500; }
+
+  .lede { display: grid; grid-template-columns: 1.35fr 1fr; gap: 7mm; margin-top: 7mm; }
+  .lede p { font-size: 10.5pt; line-height: 1.45; }
+  .lede p + p { margin-top: 2.5mm; }
+  .big { font-size: 15pt !important; line-height: 1.25 !important; font-weight: 600; }
+
+  figure { margin-top: 6mm; border: 1.2pt solid var(--ink); background: #111114; }
+  figure img { display: block; width: 100%; height: 96mm; object-fit: cover; object-position: 50% 0; }
+  figure.disc img { height: 82mm; object-position: 50% 45%; }
+  figcaption { border-top: 1.2pt solid var(--ink); background: var(--raise); padding: 2mm 3mm; font-family: "DM Mono", monospace; font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; display: flex; justify-content: space-between; }
+
+  h2 { font-family: "DM Mono", monospace; font-weight: 500; font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; border-bottom: 1.2pt solid var(--ink); padding-bottom: 1.5mm; margin-bottom: 2.5mm; display: flex; gap: 3mm; }
+  h2 i { font-style: normal; color: var(--cut); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+  td { padding: 1.35mm 0; border-bottom: .5pt solid var(--line); vertical-align: top; }
+  td:last-child { text-align: right; font-family: "DM Mono", monospace; font-size: 8pt; }
+
+  .cols { display: grid; gap: 7mm; margin-top: 5mm; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c2 { grid-template-columns: 1fr 1fr; }
+
+  .part { border: 1.2pt solid var(--ink); padding: 3.5mm; background: var(--raise); }
+  .part .n { font-family: "DM Mono", monospace; font-size: 7pt; letter-spacing: .16em; }
+  .part h3 { font-weight: 900; font-size: 15pt; text-transform: uppercase; margin: 1mm 0 1.5mm; }
+  .part p { font-size: 8.6pt; line-height: 1.4; }
+
+  .gens { columns: 2; column-gap: 6mm; font-size: 8.4pt; line-height: 1.55; list-style: none; }
+  .gens li { break-inside: avoid; padding-left: 4mm; position: relative; }
+  .gens li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 2mm; height: 1.4mm; border: .8pt solid var(--gen); }
+  .gens b { font-weight: 700; }
+
+  .layers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin-top: 2mm; }
+  .layer { border: 1pt solid var(--ink); padding: 2mm; font-size: 7.6pt; line-height: 1.3; }
+  .layer .sw { display: block; height: 3mm; margin-bottom: 1.5mm; }
+
+  ol.steps { list-style: none; counter-reset: s; font-size: 8.8pt; line-height: 1.42; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 9mm 1fr; padding: 1.8mm 0; border-bottom: .5pt solid var(--line); }
+  ol.steps li::before { content: counter(s, decimal-leading-zero); font-family: "DM Mono", monospace; font-size: 8pt; color: var(--cut); padding-top: .3mm; }
+
+  /* slide holder diagram */
+  .holder svg { width: 100%; height: 52mm; display: block; }
+
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: end; border-top: 1.2pt solid var(--ink); padding-top: 3mm; font-family: "DM Mono", monospace; font-size: 7.5pt; letter-spacing: .06em; }
+  .foot b { font-family: "Schibsted", sans-serif; font-size: 11pt; font-weight: 700; letter-spacing: 0; }
+  .stamp { border: 1.2pt solid var(--cut); color: var(--cut); padding: 1mm 2.5mm; transform: rotate(-3deg); display: inline-block; font-weight: 500; letter-spacing: .14em; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <header class="mast">
+    <div class="mark"><span></span></div>
+    <div>
+      <p class="eyebrow">Document SM-80 · Datasheet</p>
+      <h1>SKIAGRAPH</h1>
+      <p class="sub">Slide maker for laser-cut acrylic in an 80-slot carousel</p>
+    </div>
+    <div class="docno">REV 2026.12<b>SM-80</b>Browser tool<br>No install · No upload</div>
+  </header>
+
+  <div class="lede">
+    <div>
+      <p class="big">Turns photos, SVGs and generated drawings into laser files for 35&nbsp;mm acrylic slides you can load into a Kodak carousel projector.</p>
+      <p>Each frame is engraved into the 36&nbsp;×&nbsp;24&nbsp;mm window of a 49.8&nbsp;mm slide, as line art, hatch fill or 1-bit dithered tone. Slides are packed onto your acrylic sheet in carousel order. The app exports score and cut layers as SVG, BMP or DXF, and counts how many of the carousel's 80 slots you've used.</p>
+    </div>
+    <div>
+      <h2><i>§1</i> At a glance</h2>
+      <table>
+        <tr><td>Slide holder</td><td>49.8 × 49.8 mm</td></tr>
+        <tr><td>Image window</td><td>36 × 24 mm</td></tr>
+        <tr><td>Material</td><td>2 mm cast acrylic</td></tr>
+        <tr><td>Carousel</td><td>80 slots · 1 loop</td></tr>
+        <tr><td>Exports</td><td>SVG · BMP · DXF</td></tr>
+        <tr><td>Generators</td><td>27 presets</td></tr>
+        <tr><td>Kerf default</td><td>0.2 mm</td></tr>
+        <tr><td>Runs in</td><td>any modern browser</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../assets/images/fun-projects/skiagraph-slide-maker/skiagraph-slide-maker-1.webp" alt="Skiagraph in Normal mode: twelve generated cymatics slides packed onto an acrylic sheet, with the carousel dial on the left and frame settings on the right.">
+    <figcaption><span>Fig. 1 — Normal mode · 12 cymatics frames on one sheet</span><span>12 / 80 slots · loop 01 min 00 s</span></figcaption>
+  </figure>
+
+  <div class="cols c3">
+    <div class="part"><p class="n">PART A</p><h3>Normal</h3><p>Frames on one sheet, each with its own settings. Trace stills as Line, Fill or Image, then crop, rotate and mirror inside the window.</p></div>
+    <div class="part"><p class="n">PART B</p><h3>Sets</h3><p>Each image becomes a row of 10 slides that zoom in step by step. One SVG per row. Generated frames run their sequence along the row.</p></div>
+    <div class="part"><p class="n">PART C</p><h3>Disc</h3><p>One round piece with a shaft hole. Generated art fills the ring between an inner and an outer padding. The hole is cut first.</p></div>
+  </div>
+
+  <footer class="foot">
+    <span>atharvagupta.net/skiagraph</span>
+    <span>01 / 02</span>
+  </footer>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="cols c2" style="margin-top:0">
+    <div>
+      <h2><i>§2</i> Generators</h2>
+      <p style="font-size:8.6pt;line-height:1.4;margin-bottom:2.5mm">Frames drawn in code. Each slide gets its own seed, so a run of 80 never repeats. Stack modules to combine them.</p>
+      <ul class="gens">
+        <li><b>Star blocks</b> · grid, kaleidoscope, quilt</li>
+        <li><b>Schotter</b> · order dissolving</li>
+        <li><b>Cymatics</b> · square &amp; round plates, sand</li>
+        <li><b>Wave interference</b></li>
+        <li><b>Harmonograph</b></li>
+        <li><b>Orbital chart</b> · N-body orbits</li>
+        <li><b>Charge field lines</b></li>
+        <li><b>Vector &amp; flow fields</b></li>
+        <li><b>Lorenz attractor</b></li>
+        <li><b>Double pendulum</b></li>
+        <li><b>Torrential noise</b></li>
+        <li><b>Morse</b> · glyph field, message</li>
+        <li><b>Topographic map</b></li>
+        <li><b>Science plates</b> · diagrams, plots</li>
+        <li><b>Collage</b> from your library</li>
+        <li><b>Text</b> · single-line, typewriter</li>
+      </ul>
+    </div>
+    <div>
+      <h2><i>§3</i> The slide</h2>
+      <div class="holder">
+        <svg viewBox="-34 -30 68 60" font-family="DM Mono, monospace">
+          <rect x="-24.9" y="-24.9" width="49.8" height="49.8" rx="4.166" fill="#f4f0e6" stroke="#c8261e" stroke-width=".45"/>
+          <rect x="-22" y="-17.6" width="44" height="35.2" fill="none" stroke="#1f45b0" stroke-width=".3" stroke-dasharray="1 .8"/>
+          <rect x="-18" y="-12" width="36" height="24" fill="#16161a"/>
+          <g stroke="#ece7db" stroke-width=".35" fill="none">
+            <path d="M-18 4 Q-9 -10 0 0 T18 -4"/><path d="M-18 8 Q-9 -6 0 4 T18 0"/><path d="M-18 0 Q-9 -14 0 -4 T18 -8"/><path d="M-18 -4 Q-9 -18 0 -8 T18 -12"/>
+          </g>
+          <circle cx="0" cy="19.9" r="1.65" fill="none" stroke="#c8261e" stroke-width=".35"/>
+          <ellipse cx="0" cy="-19.9" rx="1.5" ry="1.49" fill="none" stroke="#c8261e" stroke-width=".35"/>
+          <g fill="#5a554c" font-size="2.1">
+            <path d="M-24.9 27 H24.9" stroke="#5a554c" stroke-width=".2"/><text x="0" y="29.4" text-anchor="middle">49.8 mm holder</text>
+            <path d="M-18 14 H18" stroke="#16161a" stroke-width=".2"/><text x="0" y="16.4" text-anchor="middle" fill="#16161a">36 × 24 mm window</text>
+            
+          </g>
+        </svg>
+      </div>
+      <div class="layers">
+        <div class="layer"><span class="sw" style="background:#c8261e"></span>Cut · outline &amp; pins</div>
+        <div class="layer"><span class="sw" style="background:#1f45b0"></span>Score · guides</div>
+        <div class="layer"><span class="sw" style="background:#16161a"></span>Deep etch</div>
+        <div class="layer"><span class="sw" style="background:#2e6b2e"></span>Light etch</div>
+      </div>
+      <p style="font-size:7.8pt;color:#5a554c;margin-top:2mm;line-height:1.35">One colour layer per laser strength. Calibration and interval-test sheets download with no file loaded.</p>
+    </div>
+  </div>
+
+  <figure class="disc" style="margin-top:5mm">
+    <img src="../assets/images/fun-projects/skiagraph-slide-maker/skiagraph-slide-maker-2.webp" alt="Skiagraph Disc mode: a 100 mm disc with a 6 mm shaft hole and a cymatics round-plate pattern with sand filling the ring.">
+    <figcaption><span>Fig. 2 — Disc mode · cymatics round plate with sand</span><span>Ø 100 mm · shaft 6 mm</span></figcaption>
+  </figure>
+
+  <div class="cols c2">
+    <div>
+      <h2><i>§4</i> Workflow</h2>
+      <ol class="steps">
+        <li>Drop photos, SVGs or a saved .json, or pick a generator preset.</li>
+        <li>Tune each frame: Detail, contrast, crop, mode. Preview as Result, Photo, Tone, Edges or Split.</li>
+        <li>Set the sheet size and copies. Slides pack in carousel order.</li>
+        <li>Check the bed time, then export SVG, BMP or DXF for the cutter.</li>
+        <li>Pop the slides into holders, load the carousel, set the dwell.</li>
+      </ol>
+    </div>
+    <div>
+      <h2><i>§5</i> Carousel timing</h2>
+      <table>
+        <tr><td>Slots</td><td>80</td></tr>
+        <tr><td>Dwell per slide (default)</td><td>5 s</td></tr>
+        <tr><td>Full loop at 80 slides</td><td>06 min 40 s</td></tr>
+        <tr><td>Bed-time estimate</td><td>per frame &amp; sheet</td></tr>
+        <tr><td>Stroke stats</td><td>count · length · time</td></tr>
+      </table>
+      <p style="font-size:8.6pt;line-height:1.4;margin-top:3mm">Everything runs locally in the browser. Nothing is uploaded, and your settings and defaults stay on your machine.</p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span><b>Atharva Gupta</b><br>atharvagupta.net/skiagraph</span>
+    <span class="stamp">80 SLOTS · 1 LOOP</span>
+    <span>02 / 02</span>
+  </footer>
+</section>
+</body>
+</html>

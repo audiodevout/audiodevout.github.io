@@ -1,6 +1,6 @@
 /**
  * work-detail.js — shared work metadata, body, and media rendering
- * Work pages: images in one series strip (js/viewer.js), video/embeds full width below.
+ * Work pages: images + videos in one carousel (js/carousel.js), Bandcamp players below.
  */
 (function () {
   'use strict';
@@ -15,8 +15,8 @@
 
   var BANDCAMP_TRACK_EMBED = 'https://bandcamp.com/EmbeddedPlayer/track=';
   var BANDCAMP_ALBUM_EMBED = 'https://bandcamp.com/EmbeddedPlayer/album=';
-  var BANDCAMP_TRACK_OPTS = '/size=large/bgcol=111111/linkcol=b8f400/tracklist=false/artwork=large/transparent=false/';
-  var BANDCAMP_ALBUM_OPTS = '/size=large/bgcol=111111/linkcol=b8f400/tracklist=false/transparent=true/';
+  var BANDCAMP_TRACK_OPTS = '/size=large/bgcol=000000/linkcol=ffffff/tracklist=true/artwork=large/transparent=true/';
+  var BANDCAMP_ALBUM_OPTS = '/size=large/bgcol=000000/linkcol=ffffff/tracklist=true/transparent=true/';
 
   function bandcampEmbedSrc(entry) {
     if (entry && entry.albumId) {
@@ -26,176 +26,54 @@
   }
 
   function bandcampEmbedHeight(entry) {
-    return entry && entry.albumId ? 470 : 472;
+    return entry && entry.albumId ? 640 : 472; /* albums show their tracklist */
   }
 
-  function getMediaItems(item) {
-    var list = [];
-    (item.images || []).forEach(function (src) { list.push({ type: 'image', src: src }); });
-    (item.videos || []).forEach(function (url) {
-      if (isYoutubeUrl(url)) {
-        var id = getYoutubeId(url);
-        list.push({
-          type: 'youtube',
-          id: id,
-          url: 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1'
-        });
-      } else {
-        list.push({ type: 'video', src: url });
-      }
-    });
-    if (item.bandcampTracks && item.bandcampTracks.length > 0) {
-      item.bandcampTracks.forEach(function (t) {
-        list.push({
-          type: 'bandcamp',
-          trackId: t.trackId,
-          albumId: t.albumId,
-          title: t.title || ''
-        });
-      });
-    }
-    return list;
-  }
-
-  function buildMediaSlide(mediaItem, title) {
-    var slide = document.createElement('div');
-    slide.className = 'lightbox__slide';
-
-    if (mediaItem.type === 'image') {
-      var img = document.createElement('img');
-      img.src = resolveAssetSrc(mediaItem.src);
-      img.alt = title || '';
-      slide.appendChild(img);
-    } else if (mediaItem.type === 'youtube') {
-      var yt = document.createElement('iframe');
-      yt.src = mediaItem.url;
-      yt.title = 'YouTube video';
-      yt.frameBorder = '0';
-      yt.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      yt.allowFullscreen = true;
-      yt.width = '800';
-      yt.height = '450';
-      slide.appendChild(yt);
-    } else if (mediaItem.type === 'bandcamp') {
-      var bc = document.createElement('iframe');
-      bc.src = bandcampEmbedSrc(mediaItem);
-      bc.title = mediaItem.title || 'Bandcamp';
-      bc.className = 'lightbox__iframe--bandcamp';
-      bc.style.border = '0';
-      bc.width = '350';
-      bc.height = String(bandcampEmbedHeight(mediaItem));
-      slide.appendChild(bc);
-    } else if (mediaItem.type === 'video') {
-      var video = document.createElement('video');
-      video.src = resolveAssetSrc(mediaItem.src);
-      video.controls = true;
-      video.loop = true;
-      video.playsInline = true;
-      slide.appendChild(video);
-    }
-
-    return slide;
-  }
-
-  function buildMediaFigure(mediaItem, title, index, item) {
+  function buildBandcampFigure(entry) {
     var fig = document.createElement('figure');
-    fig.className = 'work-page__figure work-page__figure--' + mediaItem.type;
-
-    if (mediaItem.type === 'image') {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'work-page__figure-btn';
-      btn.setAttribute('aria-label', 'View image ' + (index + 1) + ' fullscreen');
-      var img = document.createElement('img');
-      img.src = resolveAssetSrc(mediaItem.src);
-      img.alt = title || '';
-      img.loading = index === 0 ? 'eager' : 'lazy';
-      img.decoding = 'async';
-      btn.appendChild(img);
-      btn.addEventListener('click', function () {
-        if (window.portfolioViewer) {
-          window.portfolioViewer.open(seriesFor(item), index);
-        }
-      });
-      fig.appendChild(btn);
-    } else if (mediaItem.type === 'youtube') {
-      var ytWrap = document.createElement('div');
-      ytWrap.className = 'work-page__embed work-page__embed--youtube';
-      var yt = document.createElement('iframe');
-      yt.src = mediaItem.url.replace('autoplay=1', 'autoplay=0');
-      yt.title = 'YouTube video';
-      yt.frameBorder = '0';
-      yt.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      yt.allowFullscreen = true;
-      yt.loading = 'lazy';
-      ytWrap.appendChild(yt);
-      fig.appendChild(ytWrap);
-    } else if (mediaItem.type === 'bandcamp') {
-      var bcWrap = document.createElement('div');
-      bcWrap.className = 'work-page__embed work-page__embed--bandcamp';
-      var bc = document.createElement('iframe');
-      bc.src = bandcampEmbedSrc(mediaItem);
-      bc.title = mediaItem.title || 'Bandcamp';
-      bc.className = 'lightbox__iframe--bandcamp';
-      bc.style.border = '0';
-      bc.width = '350';
-      bc.height = String(bandcampEmbedHeight(mediaItem));
-      bc.loading = 'lazy';
-      bcWrap.appendChild(bc);
-      fig.appendChild(bcWrap);
-    } else if (mediaItem.type === 'video') {
-      var video = document.createElement('video');
-      video.src = resolveAssetSrc(mediaItem.src);
-      video.controls = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.preload = 'metadata';
-      fig.appendChild(video);
-    }
-
+    fig.className = 'work-page__figure work-page__figure--bandcamp';
+    var wrap = document.createElement('div');
+    wrap.className = 'work-page__embed work-page__embed--bandcamp';
+    var bc = document.createElement('iframe');
+    bc.src = bandcampEmbedSrc(entry);
+    bc.title = entry.title || 'Bandcamp';
+    bc.className = 'lightbox__iframe--bandcamp';
+    bc.style.border = '0';
+    bc.width = '350';
+    bc.height = String(bandcampEmbedHeight(entry));
+    bc.loading = 'lazy';
+    wrap.appendChild(bc);
+    fig.appendChild(wrap);
     return fig;
   }
 
+  /* Carousel (images + videos) then Bandcamp players. A carousel baked at build
+     time is kept when its media still matches the live data (data-sig). */
   function renderWorkMediaStack(container, item) {
-    var mediaItems = getMediaItems(item);
-    container.innerHTML = '';
+    var carousel = window.portfolioCarousel;
+    var tracks = (item.bandcampTracks || []).filter(function (t) { return t && (t.trackId || t.albumId); });
+    var list = carousel ? carousel.mediaList(item) : [];
+    var baked = container.querySelector('[data-carousel]');
+    var bakedBandcamp = container.querySelectorAll('.work-page__figure--bandcamp').length;
+    var keep = baked && carousel && baked.getAttribute('data-sig') === carousel.signature(item) &&
+      bakedBandcamp === tracks.length;
+
     container.className = 'work-page__media-stack';
-    container.hidden = mediaItems.length === 0;
+    container.hidden = list.length === 0 && tracks.length === 0;
 
-    if (mediaItems.length === 0) {
-      return { mediaItems: mediaItems };
+    if (keep) {
+      carousel.hydrate(baked);
+      return { mediaItems: list };
     }
 
-    /* Optional heroVideo: full width above the image grid, skipped in the list below */
-    var heroVideo = item.heroVideo || '';
-    if (heroVideo) {
-      var heroFig = buildMediaFigure({ type: 'video', src: heroVideo }, item.title, 0, item);
-      heroFig.classList.add('work-page__figure--hero');
-      container.appendChild(heroFig);
+    container.innerHTML = '';
+    if (carousel && list.length) {
+      var section = carousel.build(item);
+      container.appendChild(section);
+      carousel.hydrate(section);
     }
-
-    var strip = window.portfolioStrip;
-    if (strip && item.images && item.images.length) {
-      container.appendChild(strip.build(seriesFor(item), { variant: 'work', eagerCount: 3 }));
-    }
-
-    mediaItems.forEach(function (mediaItem, index) {
-      if (mediaItem.type === 'image' && strip) return;
-      if (heroVideo && mediaItem.type === 'video' && mediaItem.src === heroVideo) return;
-      container.appendChild(buildMediaFigure(mediaItem, item.title, index, item));
-    });
-
-    return { mediaItems: mediaItems };
-  }
-
-  /* Series for the shared viewer; caption links back to this work page */
-  function seriesFor(item) {
-    return {
-      title: item.title || '',
-      href: item.id ? window.location.pathname : '',
-      images: (item.images || []).slice(),
-      shapeOrder: item.shapeOrder
-    };
+    tracks.forEach(function (t) { container.appendChild(buildBandcampFigure(t)); });
+    return { mediaItems: list };
   }
 
   function pauseVideosInElement(el) {
@@ -221,202 +99,173 @@
     }
   }
 
-  function appendExternalLinks(container, item) {
-    if (!item.urls) return;
-
-    var linksWrap = document.createElement('div');
-    linksWrap.className = 'lightbox__links';
-    var hasLinks = false;
-
-    function appendLink(href, text) {
+  /* ---------- Links: one rule everywhere ----------
+     another website  -> opens in a new tab, marked ↗
+     this portfolio   -> same tab, marked →            */
+  function collectLinks(item) {
+    var out = [];
+    var urls = item.urls || {};
+    function add(href, label) {
       if (!href) return;
-      var link = document.createElement('a');
-      link.href = /^https?:\/\//i.test(href) ? href : resolveAssetSrc(href);
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.className = 'lightbox__paper-link';
-      link.textContent = text;
-      linksWrap.appendChild(link);
-      hasLinks = true;
+      out.push({ href: href, label: String(label || 'Link').replace(/\s*↗\s*$/, '') });
     }
-
-    if (item.urls.link) {
-      appendLink(
-        item.urls.link,
-        item.urls.linkLabel || (item.urls.kunstpunt ? 'NP3 ↗' : (item.urls.profile ? 'Show ↗' : 'Link ↗'))
-      );
+    if (urls.link) {
+      add(urls.link, urls.linkLabel || (urls.kunstpunt ? 'NP3' : (urls.profile ? 'Show' : 'Website')));
     }
-    appendLink(item.urls.akerk, 'Akerk ↗');
-    appendLink(item.urls.profile, 'Profile ↗');
-    appendLink(item.urls.kunstpunt, 'Kunstpunt ↗');
-    appendLink(item.urls.instagram, 'Instagram ↗');
-    appendLink(item.urls.patreon, 'Patreon ↗');
-    appendLink(item.urls.pdf, 'Read Paper ↗');
-    if (Array.isArray(item.urls.links)) {
-      item.urls.links.forEach(function (entry) {
-        if (entry && entry.url) appendLink(entry.url, entry.label || 'Link ↗');
+    add(urls.akerk, 'Akerk');
+    add(urls.profile, 'Profile');
+    add(urls.kunstpunt, 'Kunstpunt');
+    add(urls.instagram, 'Instagram');
+    add(urls.patreon, 'Patreon');
+    add(urls.pdf, 'Read the paper (PDF)');
+    if (Array.isArray(urls.links)) {
+      urls.links.forEach(function (entry) {
+        if (entry && entry.url) add(entry.url, entry.label);
       });
     }
+    (item.bandcampTracks || []).forEach(function (t) {
+      if (t && t.url) add(t.url, 'Listen on Bandcamp');
+    });
+    return out;
+  }
 
-    if (hasLinks) container.appendChild(linksWrap);
+  function buildLink(entry) {
+    var external = /^https?:\/\//i.test(entry.href);
+    var link = document.createElement('a');
+    link.className = 'work-page__link';
+    link.href = external ? entry.href : resolveAssetSrc(entry.href);
+    link.textContent = entry.label;
+    var mark = document.createElement('span');
+    mark.className = 'work-page__link-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = external ? '↗' : '→';
+    link.appendChild(document.createTextNode(' '));
+    link.appendChild(mark);
+    if (external) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      var sr = document.createElement('span');
+      sr.className = 'visually-hidden';
+      sr.textContent = ' (opens another site in a new tab)';
+      link.appendChild(sr);
+    }
+    return link;
+  }
+
+  function appendExternalLinks(container, item) {
+    var links = collectLinks(item);
+    if (!links.length) return;
+    var list = document.createElement('ul');
+    list.className = 'work-page__linklist';
+    links.forEach(function (entry) {
+      var li = document.createElement('li');
+      li.appendChild(buildLink(entry));
+      list.appendChild(li);
+    });
+    container.appendChild(list);
+  }
+
+  function makeLabel(text, tag) {
+    var el = document.createElement(tag || 'p');
+    el.className = 'work-page__label';
+    el.textContent = text;
+    return el;
+  }
+
+  /* Blank lines split paragraphs; a short line with no end punctuation reads as a label ("Credits") */
+  function appendParagraphs(container, text) {
+    String(text || '').split(/\n\s*\n/).forEach(function (block) {
+      var trimmed = block.trim();
+      if (!trimmed) return;
+      if (trimmed.length < 32 && !/[.!?:;)]$/.test(trimmed) && trimmed.indexOf('\n') === -1) {
+        container.appendChild(makeLabel(trimmed, 'h2'));
+        return;
+      }
+      var p = document.createElement('p');
+      p.className = 'work-page__para';
+      trimmed.split('\n').forEach(function (line, i) {
+        if (i > 0) p.appendChild(document.createElement('br'));
+        p.appendChild(document.createTextNode(line));
+      });
+      container.appendChild(p);
+    });
+  }
+
+  function factRows(item) {
+    var rows = [];
+    function add(label, value) {
+      if (value) rows.push([label, String(value)]);
+    }
+    if (item.kind === 'exhibition') {
+      add('Date', item.date);
+      add('Venue', item.venue);
+      add('Location', item.location);
+      add('Role', item.category);
+    } else {
+      var year = item.year || (item.youtubeDate ? String(item.youtubeDate).slice(0, 4) : '') || item.date;
+      add('Year', year);
+      add('Medium', item.medium);
+      add('Dimensions', item.dimensions);
+    }
+    return rows;
   }
 
   function renderWorkBody(container, item, opts) {
     opts = opts || {};
     var minimal = !!opts.minimal;
     container.innerHTML = '';
+    if (minimal) return;
 
-    if (!minimal && item.fullDescription) {
-      var desc = document.createElement('p');
-      desc.className = 'lightbox__description text-plate';
-      desc.textContent = item.fullDescription;
-      container.appendChild(desc);
+    var text = document.createElement('div');
+    text.className = 'work-page__text';
+    if (item.fullDescription) {
+      text.appendChild(makeLabel('About', 'h2'));
+      appendParagraphs(text, item.fullDescription);
     }
+    container.appendChild(text);
 
-    var pills = [];
-    if (item.medium) pills.push(esc(item.medium));
-    if (item.themes) pills.push(esc(item.themes));
-    if (item.technical) pills.push(esc(item.technical));
+    var rows = factRows(item);
+    var links = collectLinks(item);
+    if (!rows.length && !links.length) return;
 
-    if (!minimal && pills.length > 0) {
-      var pillWrap = document.createElement('div');
-      pillWrap.className = 'lightbox__pills';
-      pills.forEach(function (text) {
-        var span = document.createElement('span');
-        span.className = 'lightbox__pill';
-        span.textContent = text;
-        pillWrap.appendChild(span);
+    var facts = document.createElement('aside');
+    facts.className = 'work-page__facts';
+    facts.setAttribute('aria-label', 'Details');
+
+    if (rows.length) {
+      var dl = document.createElement('dl');
+      dl.className = 'work-page__factlist';
+      rows.forEach(function (row) {
+        var wrap = document.createElement('div');
+        var dt = document.createElement('dt');
+        dt.textContent = row[0];
+        var dd = document.createElement('dd');
+        dd.textContent = row[1];
+        wrap.appendChild(dt);
+        wrap.appendChild(dd);
+        dl.appendChild(wrap);
       });
-      container.appendChild(pillWrap);
+      facts.appendChild(dl);
     }
 
-    if (!minimal) appendExternalLinks(container, item);
+    if (links.length) {
+      facts.appendChild(makeLabel('Links'));
+      appendExternalLinks(facts, item);
+    }
+
+    container.appendChild(facts);
+    container.classList.add('work-page__intro--split');
   }
 
-  function clearCarouselNav(wrap) {
-    if (!wrap) return;
-    wrap.querySelectorAll('.lightbox__carousel-nav').forEach(function (n) { n.remove(); });
-  }
-
-  function renderWorkMedia(container, item, opts) {
-    opts = opts || {};
-    if (opts.inline) {
-      return renderWorkMediaStack(container, item);
-    }
-
-    /* Lightbox-style carousel (legacy fallback; lightbox.js uses buildMediaSlide directly) */
-    var mediaItems = getMediaItems(item);
-    var currentIndex = 0;
-    var currentSlide = null;
-    var isSliding = false;
-
-    container.innerHTML = '';
-    container.hidden = mediaItems.length === 0;
-
-    if (mediaItems.length === 0) {
-      return { mediaItems: mediaItems, getIndex: function () { return 0; } };
-    }
-
-    var carouselWrap = document.createElement('div');
-    carouselWrap.className = 'lightbox__carousel';
-
-    var mediaEl = document.createElement('div');
-    mediaEl.className = 'lightbox__media';
-    carouselWrap.appendChild(mediaEl);
-    container.appendChild(carouselWrap);
-
-    function showNav() {
-      clearCarouselNav(carouselWrap);
-      if (mediaItems.length <= 1) return;
-
-      var prev = document.createElement('button');
-      prev.type = 'button';
-      prev.className = 'lightbox__carousel-nav lightbox__carousel-nav--prev';
-      prev.setAttribute('aria-label', 'Previous');
-      prev.textContent = '‹';
-
-      var next = document.createElement('button');
-      next.type = 'button';
-      next.className = 'lightbox__carousel-nav lightbox__carousel-nav--next';
-      next.setAttribute('aria-label', 'Next');
-      next.textContent = '›';
-
-      prev.addEventListener('click', function (e) { e.stopPropagation(); goTo(currentIndex - 1, 'prev'); });
-      next.addEventListener('click', function (e) { e.stopPropagation(); goTo(currentIndex + 1, 'next'); });
-
-      carouselWrap.appendChild(prev);
-      carouselWrap.appendChild(next);
-    }
-
-    function goTo(targetIndex, direction) {
-      if (mediaItems.length === 0 || isSliding) return;
-
-      var idx = (targetIndex + mediaItems.length) % mediaItems.length;
-
-      if (!currentSlide) {
-        currentIndex = idx;
-        currentSlide = buildMediaSlide(mediaItems[currentIndex], item.title);
-        currentSlide.classList.add('lightbox__slide--center');
-        mediaEl.appendChild(currentSlide);
-        return;
-      }
-
-      isSliding = true;
-      var dir = direction === 'prev' ? 'prev' : 'next';
-      var incoming = buildMediaSlide(mediaItems[idx], item.title);
-      incoming.classList.add(
-        dir === 'next' ? 'lightbox__slide--enter-right' : 'lightbox__slide--enter-left'
-      );
-      mediaEl.appendChild(incoming);
-      void incoming.offsetWidth;
-
-      if (currentSlide) {
-        currentSlide.classList.remove('lightbox__slide--center');
-        currentSlide.classList.add(
-          dir === 'next' ? 'lightbox__slide--exit-left' : 'lightbox__slide--exit-right'
-        );
-      }
-      incoming.classList.remove(
-        dir === 'next' ? 'lightbox__slide--enter-right' : 'lightbox__slide--enter-left'
-      );
-      incoming.classList.add('lightbox__slide--center');
-
-      incoming.addEventListener('transitionend', function onDone(e) {
-        if (e.target !== incoming) return;
-        incoming.removeEventListener('transitionend', onDone);
-        if (currentSlide && currentSlide !== incoming && currentSlide.parentNode === mediaEl) {
-          pauseVideosInElement(currentSlide);
-          mediaEl.removeChild(currentSlide);
-        }
-        currentSlide = incoming;
-        currentIndex = idx;
-        isSliding = false;
-      });
-    }
-
-    currentSlide = buildMediaSlide(mediaItems[0], item.title);
-    currentSlide.classList.add('lightbox__slide--center');
-    mediaEl.appendChild(currentSlide);
-    showNav();
-
-    return {
-      mediaItems: mediaItems,
-      mediaEl: mediaEl,
-      getIndex: function () { return currentIndex; },
-      goTo: goTo,
-      pause: function () { pauseVideosInElement(mediaEl); }
-    };
+  function renderWorkMedia(container, item) {
+    return renderWorkMediaStack(container, item);
   }
 
   window.portfolioWorkDetail = {
-    getMediaItems: getMediaItems,
-    buildMediaSlide: buildMediaSlide,
-    buildMediaFigure: buildMediaFigure,
     pauseVideosInElement: pauseVideosInElement,
     renderWorkMeta: renderWorkMeta,
     renderWorkBody: renderWorkBody,
     renderWorkMedia: renderWorkMedia,
-    renderWorkMediaStack: renderWorkMediaStack,
-    clearCarouselNav: clearCarouselNav
+    renderWorkMediaStack: renderWorkMediaStack
   };
 })();

@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,14 +105,19 @@
         
       </header>
 
+      <div class="work-page__media-stack" data-work-media-host>
+        <section class="carousel carousel--single" data-carousel data-sig="u2xpqv" aria-roledescription="carousel" aria-label="Audioreactive ParticlesGPU (with AudioAnalysis), media">
+          <div class="carousel__track" tabindex="0" aria-label="Audioreactive ParticlesGPU (with AudioAnalysis), 1 item">
+            <figure class="carousel__slide carousel__slide--youtube" role="group" aria-roledescription="slide" aria-label="1 of 1, video" style="--ar: 1.7778"><a class="carousel__yt" href="https://www.youtube.com/watch?v=u5JXHaGVywI" data-youtube="u5JXHaGVywI" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figure>
+          </div>
+          <div class="carousel__bar" hidden><button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button><p class="carousel__count"><span data-current>01</span> / 01</p><button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button><span class="carousel__progress" aria-hidden="true"><span></span></span></div>
+        </section>
+      </div>
+
       <div class="work-page__intro" data-work-body-host>
         <p class="work-page__description text-plate">Finally I have made an audioreactive project you can follow along. Here I am using the AudioAnalysis tool to get the values from a track and use them to drive forces in the ParticlesGPU and the opacities of different inputs in the layout. You can go as extreme or minimal as you want to with these techniques. I tried to show all the different levels of audioreactivity and how you can use these values in different ways. Also exciting is the multicamera rendering, which gives you 3 different perspectives of the same geo object.
 
 I tried very hard but could not get the audio syncing in the intro :ppp and replaying the song again and again gets tiring to the ears ik, if that bothers you, you might be better off making a playlist of similar songs and play them one after another!! make sure to check/adjust the threshold levels of the audioanalysis when you do that!</p>
-      </div>
-
-      <div class="work-page__media-stack" data-work-media-host>
-        
       </div>
     </article>
   </main>
@@ -127,7 +133,7 @@ I tried very hard but could not get the audio syncing in the intro :ppp and repl
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>

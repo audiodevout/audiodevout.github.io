@@ -1,0 +1,404 @@
+/**
+ * carousel.css — media carousel (js/carousel.js)
+ * Work pages (after work-page.css) and the gallery rows (gallery.html).
+ */
+
+/* ============================================================
+   Media carousel (js/carousel.js, 2026-12-01)
+   One equal-height filmstrip: every image and video keeps its own
+   shape, slides share a bottom line, the strip runs off the right
+   edge so the next one peeks in. Under it one quiet line:
+   ← 03 / 26 →, a hairline of progress. Click an image for fullscreen.
+   No boxes, no dots, no floating arrows.
+   ============================================================ */
+
+.page-work .work-page__media-stack {
+  display: block;
+  margin: 0 0 var(--space-16);
+  max-width: none;
+}
+
+.carousel {
+  --h: clamp(320px, 72svh, 760px);
+  --carousel-gap: var(--space-4);
+  position: relative;
+  margin: 0;
+}
+
+.carousel__track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--carousel-gap);
+  width: 100%;
+  height: auto; /* tallest slide; never more than --h */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Room after the last slide so it can reach the start edge (set by JS) */
+.carousel__track::after {
+  content: "";
+  flex: none;
+  align-self: stretch;
+  width: max(0px, calc(var(--carousel-end, 0px) - var(--carousel-gap)));
+}
+
+.carousel__track:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 6px;
+}
+
+.carousel__slide {
+  position: relative;
+  flex: none;
+  width: min(calc(var(--h) * var(--ar, 1.5)), var(--carousel-max, 100%));
+  aspect-ratio: var(--ar, 1.5);
+  margin: 0;
+  background: var(--color-surface);
+  scroll-snap-align: start;
+  transition: filter var(--transition-base);
+}
+
+.carousel.is-ready .carousel__slide:not(.is-active) {
+  filter: brightness(0.4); /* dimmed, never see-through */
+  cursor: pointer;
+}
+
+.carousel.is-ready .carousel__slide:not(.is-active):hover,
+.carousel.is-ready .carousel__slide:not(.is-active):focus-within {
+  filter: brightness(0.75);
+}
+
+/* Clicks on a neighbour move to it instead of reaching its video */
+.carousel.is-ready .carousel__slide:not(.is-active)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.carousel__slide img,
+.carousel__slide video,
+.carousel__slide iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+.carousel__slide--image.is-active img {
+  cursor: zoom-in;
+}
+
+/* Video: poster frame + "▶ 0:42" until played */
+.carousel__play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 32%);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-label);
+  letter-spacing: var(--letter-spacing-label);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+}
+
+.carousel__play:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
+.carousel__slide.is-playing .carousel__play {
+  display: none;
+}
+
+/* YouTube: nothing loads from Google until asked */
+.carousel__yt,
+.carousel__yt-load {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.carousel.is-ready .carousel__yt {
+  visibility: hidden;
+}
+
+.carousel__yt-load {
+  z-index: 2;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.carousel__yt-note {
+  display: block;
+  color: var(--color-muted);
+  text-transform: none;
+}
+
+.carousel__yt-load:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
+/* Missing file: the box stays, says so quietly */
+.carousel__slide.is-broken > img,
+.carousel__slide.is-broken > video,
+.carousel__slide.is-broken > .carousel__play {
+  visibility: hidden;
+}
+
+.carousel__slide.is-broken::before {
+  content: "media unavailable";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted-dim);
+  font-size: var(--text-label);
+  letter-spacing: var(--letter-spacing-label);
+}
+
+/* ----- The line under the strip ----- */
+.carousel__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: var(--carousel-max, 100%);
+  margin-top: var(--space-3);
+  color: var(--color-meta);
+  font-size: var(--text-label);
+  letter-spacing: var(--letter-spacing-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.carousel__bar[hidden] {
+  display: none;
+}
+
+.carousel__step {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel__step:first-child {
+  margin-left: -8px; /* glyph sits on the content edge */
+}
+
+.carousel__step:hover:not(:disabled) {
+  color: var(--color-hover);
+}
+
+.carousel__step:disabled {
+  color: var(--color-muted-faint);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.carousel__count {
+  margin: 0;
+  min-width: 7ch;
+  text-align: center;
+}
+
+.carousel__progress {
+  position: relative;
+  flex: 0 1 12rem;
+  height: 1px;
+  margin: 0 var(--space-4);
+  background: var(--color-rule);
+  overflow: hidden;
+}
+
+.carousel__progress > span {
+  position: absolute;
+  inset: 0;
+  background: var(--color-text);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition-base);
+}
+
+.carousel__text-btn {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-meta);
+  font: inherit;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.carousel__close {
+  margin-left: auto;
+}
+
+.carousel__text-btn:hover {
+  color: var(--color-text);
+  text-decoration: line-through;
+}
+
+.carousel__step:focus-visible,
+.carousel__text-btn:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* ----- Fullscreen: same strip, one item per screen, fitted ----- */
+body.carousel-open {
+  overflow: hidden;
+}
+
+body.carousel-open .work-page,
+body.carousel-open .work-page__article {
+  z-index: var(--z-modal);
+}
+
+.carousel.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  padding: max(var(--space-4), env(safe-area-inset-top, 0px)) 0 max(var(--space-3), env(safe-area-inset-bottom, 0px));
+  background: var(--color-bg);
+}
+
+.carousel.is-full .carousel__track {
+  flex: 1 1 auto;
+  width: 100% !important;
+  height: auto;
+  min-height: 0;
+  gap: 0;
+  align-items: stretch;
+}
+
+.carousel.is-full .carousel__track:focus-visible {
+  outline: none;
+}
+
+.carousel.is-full .carousel__track::after {
+  display: none;
+}
+
+.carousel.is-full .carousel__slide {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: transparent;
+  scroll-snap-align: center;
+  opacity: 1;
+}
+
+.carousel.is-full .carousel__slide::after {
+  display: none;
+}
+
+.carousel.is-full .carousel__slide img {
+  cursor: default;
+}
+
+.carousel.is-full .carousel__bar {
+  max-width: none;
+  padding: 0 var(--gutter);
+}
+
+/* ----- Gallery rows: same strip, shorter so a few series fit on screen ----- */
+.carousel--gallery {
+  --h: clamp(220px, 42svh, 460px);
+}
+
+/* ----- Sizes ----- */
+@media (max-width: 900px) {
+  .carousel {
+    --h: clamp(300px, 60svh, 680px);
+  }
+
+  .carousel--gallery {
+    --h: clamp(220px, 40svh, 440px);
+  }
+}
+
+@media (max-width: 620px) {
+  .carousel {
+    --h: clamp(280px, 64svh, 620px);
+    --carousel-gap: var(--space-3);
+  }
+
+  .carousel--gallery {
+    --h: clamp(200px, 46svh, 440px);
+  }
+
+  /* Narrower than the column so the next slide clearly peeks in */
+  .carousel__slide {
+    width: min(calc(var(--h) * var(--ar, 1.5)), calc(var(--carousel-max, 100%) * 0.86));
+  }
+
+  .carousel__step {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .carousel__step:first-child {
+    margin-left: -14px;
+  }
+
+  .carousel__text-btn {
+    min-height: 44px;
+  }
+
+  .carousel__progress {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__track {
+    scroll-behavior: auto;
+  }
+
+  .carousel__slide,
+  .carousel__progress > span {
+    transition: none;
+  }
+}

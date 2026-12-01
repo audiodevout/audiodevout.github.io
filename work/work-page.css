@@ -22,10 +22,10 @@
 }
 
 .work-page__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--color-meta);
-  font-size: var(--text-meta);
-  letter-spacing: var(--letter-spacing-stamp);
-  text-transform: uppercase;
   text-decoration: none;
 }
 
@@ -56,72 +56,173 @@
 
 .work-page__category,
 .work-page__meta {
-  margin-top: var(--space-4);
+  margin-top: var(--space-6);
   color: var(--color-muted);
-  font-size: var(--text-meta);
-  letter-spacing: var(--letter-spacing-stamp);
-  text-transform: uppercase;
 }
 
 .work-page__intro {
   position: relative;
   max-width: calc(var(--measure) + 1.5rem);
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-12);
 }
 
-/* Body paragraphs: one aligned, readable column on a solid plate */
-.work-page__description,
-.lightbox__description {
-  position: relative;
-  max-width: var(--measure);
-  margin-bottom: var(--space-4);
-  font-size: var(--text-body);
-  line-height: var(--line-height-body);
+/* ----- Reading layout: text left, facts right, no boxes ----- */
+.work-page__intro--split {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) minmax(11rem, 15rem);
+  column-gap: var(--space-16);
+  align-items: start;
+  max-width: 66rem;
 }
 
-.work-page__intro .work-page__description,
-.work-page__intro .lightbox__description {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  left: 1.5rem;
+.work-page__text {
+  min-width: 0;
+}
+
+.work-page__label {
+  margin: 0 0 var(--space-3);
+  color: var(--color-muted);
+}
+
+.work-page__text .work-page__label:not(:first-child) {
+  margin-top: var(--space-10);
+}
+
+/* Running text: bigger, calm, sits straight on the page */
+.work-page__para,
+.work-page__description {
   max-width: var(--measure);
+  margin: 0 0 1em;
   color: var(--color-text-soft);
-  background-color: var(--text-plate-bg);
-  padding: var(--plate-pad-y) var(--plate-pad-x) var(--plate-pad-y) calc(var(--plate-pad-x) * 2);
+  font-size: var(--text-read);
+  line-height: var(--line-height-read);
+  letter-spacing: 0;
+  background: none;
+  padding: 0;
+  border: 0;
 }
 
-.work-page__intro .work-page__description:first-child,
-.work-page__intro .lightbox__description:first-child {
+.work-page__para:first-of-type {
   color: var(--color-text);
-  border-left: 2px solid var(--color-text);
+}
+
+/* Facts column: hairline-separated rows */
+.work-page__facts {
+  padding-top: calc(var(--text-label) * 1.6 + var(--space-3)); /* line up with the first paragraph */
+}
+
+.work-page__factlist {
+  margin: 0 0 var(--space-8);
+  border-top: 1px solid var(--color-rule);
+}
+
+.work-page__factlist > div {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.work-page__factlist dt {
+  margin: 0 0 var(--space-1);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.work-page__factlist dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-meta);
+  line-height: 1.5;
+}
+
+.has-facts .work-page__header .work-page__meta {
+  display: none;
+}
+
+/* Links: underlined at rest, your strike-through on hover */
+.work-page__linklist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.work-page__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15em;
+  min-height: 24px;
+  color: var(--color-text);
+  font-size: var(--text-meta);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--color-muted-dim);
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+}
+
+.work-page__link:hover,
+.work-page__link:focus-visible {
+  color: var(--color-hover);
+  text-decoration: line-through;
+  text-decoration-color: currentColor;
+}
+
+.work-page__link-mark {
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+}
+
+/* Previous / next inside the same group */
+.work-page__pager {
+  max-width: 66rem;
+  margin: var(--space-16) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+}
+
+.work-page__pager-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+
+.work-page__pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.work-page__pager-link--next {
+  grid-column: 2;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.work-page__pager-title {
+  font-size: var(--text-body);
+  line-height: 1.4;
+}
+
+.work-page__pager-link:hover .work-page__pager-title,
+.work-page__pager-link:focus-visible .work-page__pager-title {
+  color: var(--color-hover);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.work-page__pager-link:hover,
+.work-page__pager-link:focus-visible {
+  text-decoration: none;
 }
 
 .work-page__subhead {
-  margin: var(--space-8) 0 var(--space-3) 1.5rem;
+  margin: var(--space-8) 0 var(--space-3);
   color: var(--color-text);
   font-size: var(--text-body);
   letter-spacing: var(--letter-spacing-stamp);
-}
-
-.work-page__links,
-.lightbox__links {
-  position: relative;
-  left: 1.5rem;
-  margin-bottom: var(--heading-gap);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-5);
-}
-
-.work-page__link,
-.lightbox__paper-link {
-  display: inline-block;
-  color: var(--color-meta);
-  font-size: var(--text-meta);
-  letter-spacing: var(--letter-spacing-stamp);
-  text-transform: uppercase;
-  text-decoration: none;
 }
 
 .work-page__media-stack {
@@ -130,56 +231,11 @@
   margin: var(--space-4) 0 var(--space-16);
 }
 
-/* Images sit in .media-strip (components.css); figures below hold video / embeds */
-.media-strip--work {
-  margin-bottom: var(--space-8);
-}
-
 .work-page__figure {
   position: relative;
   display: block;
-  margin: var(--space-2) 0;
-  border: 0;
+  margin: var(--space-8) 0 0;
   padding: 0;
-  background: transparent;
-}
-
-.work-page__figure video {
-  width: 100%;
-  display: block;
-}
-
-.work-page__embed {
-  width: 100%;
-}
-
-.work-page__embed--youtube iframe,
-.work-page__figure--video video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: var(--color-bg);
-}
-
-.work-page__figure.work-page__figure--youtube,
-.work-page__figure.work-page__figure--video {
-  width: min(100%, 56rem);
-  left: 0;
-  top: 0;
-  transform: none;
-  display: block;
-  margin: var(--space-5) 0 var(--space-8);
-}
-
-/* heroVideo: top of the media stack, keeps its own aspect ratio (portrait clips are not letterboxed) */
-.work-page__figure.work-page__figure--hero {
-  margin: 0 0 var(--space-8);
-}
-
-.work-page__figure--hero video {
-  aspect-ratio: auto;
-  width: auto;
-  max-width: 100%;
-  max-height: 85vh;
 }
 
 .work-page__embed--bandcamp iframe {
@@ -199,22 +255,386 @@
     transform: none;
   }
 
-  .work-page__intro .work-page__description,
-  .work-page__intro .lightbox__description,
-  .work-page__subhead,
-  .work-page__links {
-    left: 0;
+  .work-page__subhead {
     margin-left: 0;
-    max-width: none;
   }
 
-  .work-page__figure {
-    width: 100%;
+  .work-page__pager-row {
+    grid-template-columns: 1fr;
+  }
+
+  .work-page__pager-link--next {
+    grid-column: 1;
+  }
+}
+
+/* Facts drop below the text on narrow screens */
+@media (max-width: 900px) {
+  .work-page__intro--split {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-8);
+  }
+
+  .work-page__facts {
+    padding-top: 0;
+    max-width: var(--measure);
   }
 }
 
 @media (min-width: 1200px) {
   .work-page {
     padding-left: var(--gutter-wide);
+  }
+}
+
+/* ============================================================
+   Project page text system v2 (Atharva, 2026-12-01)
+   One grid for everything, same as the CV on About:
+   a narrow label column on the left, content on the right.
+   Text, facts, links and media all hang on the same edge.
+   ============================================================ */
+.page-work {
+  --wp-label: 10rem;
+  --wp-gap: var(--space-8);
+  --wp-edge: calc(var(--wp-label) + var(--wp-gap));
+}
+
+.work-page__article {
+  max-width: 76rem;
+}
+
+.work-page__intro,
+.work-page__intro--split {
+  display: block;
+  max-width: none;
+  margin-bottom: var(--space-16);
+}
+
+.work-page__text,
+.work-page__facts {
+  display: grid;
+  grid-template-columns: var(--wp-label) minmax(0, 42rem);
+  column-gap: var(--wp-gap);
+  align-items: baseline;
+  padding: 0;
+}
+
+.work-page__text .work-page__label,
+.work-page__facts .work-page__label,
+.work-page__factlist dt {
+  grid-column: 1;
+  margin: 0;
+  padding-top: 0.35em;
+  color: var(--color-muted);
+  font-size: var(--text-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.work-page__text .work-page__label:not(:first-child) {
+  margin-top: var(--space-10);
+}
+
+.work-page__para {
+  grid-column: 2;
+  max-width: none;
+  margin: 0 0 1em;
+  color: var(--color-text-soft);
+  font-size: var(--text-read);
+  line-height: var(--line-height-read);
+}
+
+/* All running text one size and one colour (Atharva, 2026-12-01) */
+.work-page__text > .work-page__para,
+.work-page__text > .work-page__para:first-of-type {
+  color: var(--color-text);
+  font-size: var(--text-read);
+  line-height: var(--line-height-read);
+}
+
+/* Label sits on the same row as the paragraph that follows it */
+.work-page__text .work-page__label + .work-page__para {
+  margin-top: 0;
+}
+
+.work-page__text .work-page__label:not(:first-child) + .work-page__para {
+  margin-top: var(--space-10);
+}
+
+/* Facts + links: same two columns, no rules */
+.work-page__facts {
+  margin-top: var(--space-12);
+  row-gap: var(--space-3);
+}
+
+.work-page__factlist,
+.work-page__factlist > div {
+  display: contents;
+}
+
+.work-page__factlist dd {
+  grid-column: 2;
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.work-page__facts .work-page__label {
+  margin-top: var(--space-3);
+}
+
+.work-page__linklist {
+  grid-column: 2;
+  margin: var(--space-3) 0 0;
+}
+
+.work-page__link {
+  font-size: var(--text-body);
+}
+
+/* Reading ground: dark across the text and image column */
+@media (min-width: 621px) {
+  .page-work .site-canvas::after {
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.75) 60%,
+      rgba(0, 0, 0, 0.45) 85%,
+      rgba(0, 0, 0, 0.25) 100%
+    );
+  }
+}
+
+@media (max-width: 900px) {
+  .work-page__text,
+  .work-page__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-page__text .work-page__label,
+  .work-page__facts .work-page__label,
+  .work-page__factlist dt,
+  .work-page__para,
+  .work-page__factlist dd,
+  .work-page__linklist {
+    grid-column: 1;
+  }
+  .work-page__text .work-page__label:not(:first-child) + .work-page__para {
+    margin-top: var(--space-2);
+  }
+  .work-page__para { margin-top: var(--space-2); }
+}
+
+/* Let the image column run wide on big screens */
+.page-work .work-page {
+  max-width: 88rem;
+}
+
+/* ============================================================
+   Project page text v3, layout "4A" (Atharva, 2026-12-01)
+   The title gets its own full-width row. Below it two halves:
+   facts on the left (they stay in view while scrolling), text on
+   the right opening with a large lead. No rules, no boxes.
+   ============================================================ */
+.page-work .work-page {
+  max-width: 110rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 1200px) {
+  .page-work .work-page {
+    padding-inline: var(--gutter-wide);
+  }
+}
+
+/* Title row */
+.page-work .work-page__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 30vh;
+  margin-bottom: var(--space-16);
+}
+
+.page-work .work-page__title {
+  max-width: none;
+  font-size: clamp(3rem, 4.8vw, 5.25rem); /* smaller (Atharva: "title too big") */
+  line-height: 0.92;
+}
+
+.page-work .work-page__category {
+  margin-top: var(--space-8);
+}
+
+/* Two halves */
+.page-work .work-page__intro,
+.page-work .work-page__intro--split {
+  display: block;
+  max-width: none;
+  margin-bottom: var(--space-20);
+}
+
+.page-work .work-page__intro--split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); /* wider text (Atharva) */
+  column-gap: 6vw;
+  align-items: start;
+}
+
+.page-work .work-page__text {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+/* Text only, no facts: keep it in the right half */
+.page-work .work-page__intro:not(.work-page__intro--split) .work-page__text {
+  margin-left: calc((100% - 6vw) * 4 / 12 + 6vw);
+}
+
+.page-work .work-page__text .work-page__label {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+}
+
+.page-work .work-page__text .work-page__label:not(:first-child) {
+  margin-top: var(--space-12);
+}
+
+.page-work .work-page__text > .work-page__para,
+.page-work .work-page__text > .work-page__para:first-of-type,
+.page-work .work-page__text .work-page__label + .work-page__para,
+.page-work .work-page__text .work-page__label:not(:first-child) + .work-page__para {
+  max-width: 78ch;
+  margin: 0 0 1em;
+  color: var(--color-text-soft);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+/* Lead: the first paragraph, large */
+.page-work .work-page__text > .work-page__label:first-child + .work-page__para {
+  max-width: 44ch;
+  margin-bottom: 1.2em;
+  color: var(--color-text);
+  font-size: 1.75rem;
+  line-height: 1.38;
+}
+
+/* Facts: left half, two small columns, sticky */
+.page-work .work-page__facts {
+  position: sticky;
+  top: var(--space-8);
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px var(--space-8);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+}
+
+.page-work .work-page__factlist {
+  display: contents;
+  margin: 0;
+  border: 0;
+}
+
+.page-work .work-page__factlist > div {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+.page-work .work-page__factlist dt,
+.page-work .work-page__facts .work-page__label {
+  margin: 0 0 6px;
+  padding: 0;
+  color: var(--color-muted);
+  font-size: var(--text-label);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+}
+
+.page-work .work-page__factlist dd {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Links: full width of the facts half, bigger (Atharva: "bigger links") */
+.page-work .work-page__facts .work-page__label,
+.page-work .work-page__linklist {
+  grid-column: 1 / -1;
+}
+
+.page-work .work-page__facts .work-page__label {
+  margin-top: var(--space-2);
+  margin-bottom: calc(6px - 28px);
+}
+
+.page-work .work-page__linklist {
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.page-work .work-page__link {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+/* Even dark ground behind the whole page */
+@media (min-width: 621px) {
+  .page-work .site-canvas::after {
+    background: rgba(0, 0, 0, 0.84);
+  }
+}
+
+/* Phones and narrow windows: one column, facts first, then text */
+@media (max-width: 900px) {
+  .page-work .work-page__header {
+    min-height: 0;
+    margin-bottom: var(--space-10);
+  }
+
+  .page-work .work-page__title {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+
+  .page-work .work-page__intro--split {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-12);
+  }
+
+  .page-work .work-page__facts {
+    position: static;
+    grid-row: 1;
+  }
+
+  .page-work .work-page__text {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .page-work .work-page__intro:not(.work-page__intro--split) .work-page__text {
+    margin-left: 0;
+  }
+
+  .page-work .work-page__text > .work-page__para,
+  .page-work .work-page__text .work-page__label + .work-page__para,
+  .page-work .work-page__text .work-page__label:not(:first-child) + .work-page__para {
+    font-size: 1.0625rem;
+  }
+
+  .page-work .work-page__text > .work-page__label:first-child + .work-page__para {
+    font-size: 1.3125rem;
+  }
+
+  .page-work .work-page__link {
+    font-size: 1.125rem;
   }
 }

@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,19 +105,18 @@
         
       </header>
 
-      <div class="work-page__intro" data-work-body-host>
-        <p class="work-page__description text-plate">6969osc is a browser-based control surface for your phone: sixteen pads (momentary and toggle), a master fader, four XY pads, presets and randomize. A small Node.js server runs on your machine and serves the controller to any phone on the same network; touch input goes over WebSocket and is forwarded as OSC (UDP) to TouchDesigner (default 127.0.0.1:6969) or any OSC receiver. No app install. To run it, install Node.js 18+, start START.bat on Windows (run as administrator the first time so the firewall allows port 3000) or ./start.sh on macOS, then scan the QR code in the terminal with your phone on the same Wi‑Fi. SETUP.md covers TouchDesigner OSC In, config.json and troubleshooting.</p>
+      <div class="work-page__media-stack" data-work-media-host>
+        <section class="carousel" data-carousel data-sig="1x9189m" aria-roledescription="carousel" aria-label="6969osc, media">
+          <div class="carousel__track" tabindex="0" aria-label="6969osc, 2 items">
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="1 of 2, image" style="--ar: 0.5500"><img src="../../6969osc/6969osc-1.png" alt="6969osc, image 1 of 2" width="396" height="720" loading="eager" fetchpriority="high" decoding="async" /></figure>
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="2 of 2, image" style="--ar: 0.5444"><img src="../../6969osc/6969osc-2.png" alt="6969osc, image 2 of 2" width="392" height="720" loading="eager" decoding="async" /></figure>
+          </div>
+          <div class="carousel__bar"><button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button><p class="carousel__count"><span data-current>01</span> / 02</p><button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button><span class="carousel__progress" aria-hidden="true"><span></span></span></div>
+        </section>
       </div>
 
-      <div class="work-page__media-stack" data-work-media-host>
-        <div class="media-grid" role="region" aria-label="6969osc images">
-          <div class="media-grid__group media-grid__group--portrait">
-            <ul class="media-grid__row" style="--sum: 1.0944">
-              <li class="media-grid__item" style="--ar: 0.5500"><button type="button" class="media-grid__btn" aria-label="Open 6969osc — image 1 of 2 fullscreen"><img src="../../6969osc/6969osc-1.png" alt="6969osc — image 1 of 2" width="396" height="720" loading="eager" decoding="async" /></button></li>
-              <li class="media-grid__item" style="--ar: 0.5444"><button type="button" class="media-grid__btn" aria-label="Open 6969osc — image 2 of 2 fullscreen"><img src="../../6969osc/6969osc-2.png" alt="6969osc — image 2 of 2" width="392" height="720" loading="eager" decoding="async" /></button></li>
-            </ul>
-          </div>
-        </div>
+      <div class="work-page__intro" data-work-body-host>
+        <p class="work-page__description text-plate">6969osc is a browser-based control surface for your phone: sixteen pads (momentary and toggle), a master fader, four XY pads, presets and randomize. A small Node.js server runs on your machine and serves the controller to any phone on the same network; touch input goes over WebSocket and is forwarded as OSC (UDP) to TouchDesigner (default 127.0.0.1:6969) or any OSC receiver. No app install. To run it, install Node.js 18+, start START.bat on Windows (run as administrator the first time so the firewall allows port 3000) or ./start.sh on macOS, then scan the QR code in the terminal with your phone on the same Wi‑Fi. SETUP.md covers TouchDesigner OSC In, config.json and troubleshooting.</p>
       </div>
     </article>
   </main>
@@ -132,7 +132,7 @@
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>

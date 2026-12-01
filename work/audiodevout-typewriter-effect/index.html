@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,12 +105,17 @@
         
       </header>
 
-      <div class="work-page__intro" data-work-body-host>
-        <p class="work-page__description text-plate">Made this on a boring evening as a doodle! Then I though people would be interested in this effect as a tool as well so here it is!</p>
+      <div class="work-page__media-stack" data-work-media-host>
+        <section class="carousel carousel--single" data-carousel data-sig="1f2gr5a" aria-roledescription="carousel" aria-label="typewriter.tox - Typing Effect - Free TOX FIle, media">
+          <div class="carousel__track" tabindex="0" aria-label="typewriter.tox - Typing Effect - Free TOX FIle, 1 item">
+            <figure class="carousel__slide carousel__slide--youtube" role="group" aria-roledescription="slide" aria-label="1 of 1, video" style="--ar: 1.7778"><a class="carousel__yt" href="https://www.youtube.com/watch?v=DMOS3fV_msc" data-youtube="DMOS3fV_msc" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figure>
+          </div>
+          <div class="carousel__bar" hidden><button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button><p class="carousel__count"><span data-current>01</span> / 01</p><button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button><span class="carousel__progress" aria-hidden="true"><span></span></span></div>
+        </section>
       </div>
 
-      <div class="work-page__media-stack" data-work-media-host>
-        
+      <div class="work-page__intro" data-work-body-host>
+        <p class="work-page__description text-plate">Made this on a boring evening as a doodle! Then I though people would be interested in this effect as a tool as well so here it is!</p>
       </div>
     </article>
   </main>
@@ -125,7 +131,7 @@
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>

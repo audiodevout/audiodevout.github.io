@@ -1,8 +1,8 @@
 /**
- * gallery.js — VISUAL RESEARCH as series strips
+ * gallery.js — VISUAL RESEARCH, one carousel per series
  * One row per project (newest first when a year/date exists, else data order):
- * header with title, year, link to the work page; below it a horizontal strip.
- * Strip + fullscreen viewer come from js/viewer.js.
+ * header with title, year, link to the work page; below it the same
+ * filmstrip carousel as the work pages (js/carousel.js, work/carousel.css).
  */
 (function () {
   'use strict';
@@ -73,11 +73,13 @@
 
     section.appendChild(head);
 
-    var series = { title: title, href: href, images: item.images.slice() };
-    section.appendChild(window.portfolioStrip.build(series, {
-      variant: 'gallery',
-      eagerCount: rowIndex < EAGER_ROWS ? 6 : 0
-    }));
+    /* Images only: the gallery is the visual research, videos live on the work page */
+    var carousel = window.portfolioCarousel.build(
+      { title: title, images: item.images.slice(), imageAlts: item.imageAlts },
+      { variant: 'gallery', eager: rowIndex < EAGER_ROWS ? 3 : 0 }
+    );
+    section.appendChild(carousel);
+    section.__carousel = carousel;
 
     return section;
   }
@@ -93,7 +95,7 @@
 
     root.innerHTML = '';
 
-    if (!items.length || !window.portfolioStrip) {
+    if (!items.length || !window.portfolioCarousel) {
       if (loadingEl) {
         loadingEl.textContent = 'No visual research items found.';
         loadingEl.hidden = false;
@@ -102,7 +104,9 @@
     }
 
     sortNewestFirst(items).forEach(function (item, rowIndex) {
-      root.appendChild(buildRow(item, rowIndex));
+      var row = buildRow(item, rowIndex);
+      root.appendChild(row);
+      window.portfolioCarousel.hydrate(row.__carousel); /* needs layout, so after insert */
     });
 
     if (loadingEl) loadingEl.hidden = true;

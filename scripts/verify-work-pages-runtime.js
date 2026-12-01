@@ -60,7 +60,7 @@ if (
 // All baked stack image paths
 var stackMissing = 0;
 fs.readdirSync(path.join(root, "work")).forEach(function (id) {
-  if (id.charAt(0) === "_" || id === "work-page.css") return;
+  if (id.charAt(0) === "_" || !fs.statSync(path.join(root, "work", id)).isDirectory()) return;
   var html = fs.readFileSync(path.join(root, "work", id, "index.html"), "utf8");
   var match = html.match(/<img src="([^"]+)"/);
   if (!match) return;

@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,20 +105,22 @@
         
       </header>
 
+      <div class="work-page__media-stack" data-work-media-host>
+        <section class="carousel" data-carousel data-sig="1n4mn90" aria-roledescription="carousel" aria-label="Buzzing and Whining, media">
+          <div class="carousel__track" tabindex="0" aria-label="Buzzing and Whining, 4 items">
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="1 of 4, image" style="--ar: 0.7500"><img src="../../assets/images/exhibitions/het-rumoer-9/buzzing-and-whining.webp" alt="Buzzing and Whining, image 1 of 4" width="3024" height="4032" loading="eager" fetchpriority="high" decoding="async" /></figure>
+            <figure class="carousel__slide carousel__slide--video" role="group" aria-roledescription="slide" aria-label="2 of 4, video" style="--ar: 0.5625"><video src="../../assets/video/buzzing-and-whining-1.mp4#t=0.1" width="720" height="1280" preload="none" playsinline loop controls></video></figure>
+            <figure class="carousel__slide carousel__slide--video" role="group" aria-roledescription="slide" aria-label="3 of 4, video" style="--ar: 1.7910"><video src="../../assets/video/buzzing-and-whining-2.mp4#t=0.1" width="1920" height="1072" preload="none" playsinline loop controls></video></figure>
+            <figure class="carousel__slide carousel__slide--video" role="group" aria-roledescription="slide" aria-label="4 of 4, video" style="--ar: 1.7778"><video src="../../assets/video/buzzing-and-whining-3.mp4#t=0.1" width="1920" height="1080" preload="none" playsinline loop controls></video></figure>
+          </div>
+          <div class="carousel__bar"><button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button><p class="carousel__count"><span data-current>01</span> / 04</p><button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button><span class="carousel__progress" aria-hidden="true"><span></span></span></div>
+        </section>
+      </div>
+
       <div class="work-page__intro" data-work-body-host>
         <p class="work-page__description text-plate">Electronics working at the edge of their limits. As the motor spins, the attached thread and sticks trace helical shapes and symmetries, and the whole thing makes a whirring sound that is dense and layered but very light.
 
 Part of the Instruments for Becoming series. Shown at Het Rumoer #9, Zwembad, Travertijnstraat 12, Groningen (27–29 November 2026).</p>
-      </div>
-
-      <div class="work-page__media-stack" data-work-media-host>
-        <div class="media-grid" role="region" aria-label="Buzzing and Whining images">
-          <div class="media-grid__group media-grid__group--portrait">
-            <ul class="media-grid__row" style="--sum: 0.7500">
-              <li class="media-grid__item" style="--ar: 0.7500"><button type="button" class="media-grid__btn" aria-label="Open Buzzing and Whining fullscreen"><img src="../../assets/images/exhibitions/het-rumoer-9/buzzing-and-whining.webp" alt="Buzzing and Whining" width="3024" height="4032" loading="eager" decoding="async" /></button></li>
-            </ul>
-          </div>
-        </div>
       </div>
     </article>
   </main>
@@ -133,7 +136,7 @@ Part of the Instruments for Becoming series. Shown at Het Rumoer #9, Zwembad, Tr
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>

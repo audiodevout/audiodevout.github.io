@@ -37,6 +37,30 @@
       "urls": {
         "page": "./youtube-news-extension/"
       }
+    },
+    {
+      "id": "skiagraph-slide-maker",
+      "title": "Skiagraph Slide Maker",
+      "year": "2026",
+      "color": "crimson",
+      "description": "Browser tool that turns images and generated drawings into laser-cut SVG, BMP and DXF files for 35 mm acrylic slides, ready for a Kodak carousel.",
+      "fullDescription": "Skiagraph Slide Maker prepares laser-cut acrylic diapositive slides. Drop photos or SVGs and it traces them as line art, hatch or 1-bit dithered tone inside the 36 × 24 mm window of a 49.8 mm slide holder, then exports score and cut layers as SVG, BMP and DXF.\n\nGenerate draws frames in code instead: star blocks, cymatics, waves, physics plots, patchwork, collage and single-line text, with a seed per slide and one colour layer per laser strength. Sets mode turns each image into a row of slides zooming in, packed onto your acrylic sheet in carousel order and counted against the 80 slots of a Kodak carousel. Disc mode fills a round piece with a shaft hole. Everything runs in the browser; nothing is uploaded.",
+      "urls": {
+        "link": "./skiagraph/",
+        "linkLabel": "Open Skiagraph Slide Maker ↗",
+        "links": [
+          {
+            "url": "./assets/documents/skiagraph-slide-maker-datasheet.pdf",
+            "label": "Datasheet (PDF) ↗"
+          }
+        ]
+      },
+      "images": [
+        "./assets/images/fun-projects/skiagraph-slide-maker/skiagraph-slide-maker-1.webp",
+        "./assets/images/fun-projects/skiagraph-slide-maker/skiagraph-slide-maker-4.webp",
+        "./assets/images/fun-projects/skiagraph-slide-maker/skiagraph-slide-maker-2.webp",
+        "./assets/images/fun-projects/skiagraph-slide-maker/skiagraph-slide-maker-3.webp"
+      ]
     }
   ]
 }

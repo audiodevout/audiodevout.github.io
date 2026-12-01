@@ -9,12 +9,13 @@
   --color-surface: #1a1a1a;
   --color-border: #4a4a4a;          /* decorative rules only, not text */
   --color-text: #ffffff;            /* 21:1 */
-  --color-text-soft: #ffffff;       /* 14:1 — secondary paragraphs */
+  --color-text-soft: #e8e8e8;       /* 17:1 — reading text */
   --color-hover: #b0b0b0;           /* 9.6:1 — hover / tertiary text */
-  --color-meta: #ffffff;            /* 8.5:1 — back links, CV meta, links */
-  --color-muted: #ffffff;           /* 7.4:1 — categories, counts */
-  --color-muted-dim: #ffffff;       /* 6.3:1 — years, captions */
-  --color-muted-faint: #ffffff;     /* 5.7:1 — footer */
+  --color-meta: #c4c4c4;            /* 11.9:1 — back links, CV meta */
+  --color-muted: #a8a8a8;           /* 8.7:1 — labels, categories, counts */
+  --color-muted-dim: #9a9a9a;       /* 7.4:1 — years, captions */
+  --color-muted-faint: #8f8f8f;     /* 6.4:1 — footer */
+  --color-rule: rgba(255, 255, 255, 0.16); /* 1px hairlines */
   --color-accent: #ffffff;
   --color-accent-glacier: #9dc4d8;
   --color-accent-crimson: #d2455a;
@@ -38,12 +39,15 @@
 
   --font-display: 'Alte Haas Grotesk', Helvetica, Arial, sans-serif;
   --font-body: 'Alte Haas Grotesk', Helvetica, Arial, sans-serif;
-  --font-mono: 'Alte Haas Grotesk', Helvetica, Arial, sans-serif;
+  /* Figures, years, counts and labels: a crisp system mono, no font file to load */
+  --font-mono: var(--font-body); /* one family everywhere (Atharva, 2026-12-01) */
   --font-chapter: 'Dotrice', serif;
 
   /* ----- Type scale (use these; one-off px sizes were folded in here) ----- */
   --text-meta: 0.75rem;      /* 12px — years, categories, captions, footer, back links */
-  --text-body: 0.9375rem;    /* 15px — list rows, paragraphs, CV rows */
+  --text-label: 0.75rem;     /* 12px — mono uppercase labels */
+  --text-body: 1rem;         /* 16px — list rows, CV rows */
+  --text-read: 1.1875rem;    /* 19px — running text on work / about pages */
   --text-nav: 1rem;          /* 16px — nav, social links */
   --text-h3: 2.25rem;        /* CV block titles */
   --text-h2: 3.25rem;        /* section headings, home group labels */
@@ -51,15 +55,17 @@
   --text-display: 5.5rem;    /* site brand */
 
   --line-height-body: 1.6;
+  --line-height-read: 1.55;
   --line-height-list: 1.5;
   --line-height-tight: 1;
   --letter-spacing-stamp: 0.16em;
   --letter-spacing-wide: 0.1em;
+  --letter-spacing-label: 0.08em;
   --heading-tilt: -2deg;
-  --heading-glow: 0 0 18px rgba(255, 255, 255, 0.2);
+  --heading-glow: none;      /* glows removed: crisp edges only */
 
   /* Comfortable reading column for running text (~65 characters) */
-  --measure: 36rem;
+  --measure: 38rem;
 
   /* Legacy aliases — keep older selectors working */
   --font-size-xs: var(--text-meta);
@@ -72,7 +78,7 @@
   --font-size-3xl: clamp(3rem, 8vw, 6rem);
 
   /* ----- Spacing scale ----- */
-  --space-1: 2px;
+  --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
@@ -95,8 +101,8 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.2, 0.64, 1);
-  --transition-fast: 200ms var(--ease-out-expo);
-  --transition-base: 300ms var(--ease-out-expo);
+  --transition-fast: 160ms var(--ease-out-expo);
+  --transition-base: 220ms var(--ease-out-expo);
   --transition-slow: 500ms var(--ease-out-expo);
 
   --z-base: 10;
@@ -139,5 +145,6 @@
     --text-display: 2.75rem;
     --heading-gap: 1.75rem;
     --group-gap: 3.5rem;
+    --text-read: 1.0625rem;  /* 17px on phones */
   }
 }

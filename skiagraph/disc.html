@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skiagraph Disc</title>
+  <link rel="stylesheet" href="app.css?v=77">
+  <link rel="stylesheet" href="skin.css?v=4">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("skiagraph.theme"); } catch (e) {}
+      document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+    })();
+  </script>
+  <style>
+    /* Disc page layout: inputs | preview | Generate. Everything else comes from app.css + skin.css. */
+    body.disc { display: flex; flex-direction: column; min-block-size: 100vh; overflow: auto; }
+    .disc-work { flex: 1; display: grid; grid-template-columns: 18rem minmax(0, 1fr) 22rem; gap: 10px; padding: 10px; min-block-size: 0; }
+    .disc-side, .disc-gen { display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; overflow: auto; }
+    .disc-side .field { grid-template-columns: minmax(0, 1fr) 4.5rem 1.6rem; }
+    .disc-stage { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; }
+    #discPreview { display: grid; place-items: start center; min-block-size: 300px; }
+    #discPreview svg { inline-size: 100%; max-inline-size: calc(100vh - 165px); block-size: auto; aspect-ratio: 1; }
+    .tb-cell a.ghost { color: inherit; text-decoration: none; padding: 2px 8px; box-shadow: inset 0 0 0 1px var(--rule); }
+    @media (max-width: 960px) {
+      .disc-work { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="disc sel-gen">
+  <header class="chrome">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>SKIAGRAPH</h1>
+        <p class="tb-sub">disc maker</p>
+      </div>
+    </div>
+    <div class="tb-cell">
+      <div class="tb-stack">
+        <p class="tb-k">Document</p>
+        <p class="eyebrow">SM-80 / Disc</p>
+      </div>
+      <a class="ghost small" href="index.html#normal">Back to slides</a>
+    </div>
+    <div class="chrome-spacer"></div>
+    <div class="exports tb-cell" role="group" aria-label="Download">
+      <button type="button" id="dlSvg">SVG</button>
+    </div>
+    <div class="tb-cell tb-theme">
+      <button type="button" id="themeBtn" class="ghost small">Light</button>
+    </div>
+  </header>
+
+  <div class="disc-work">
+    <aside class="disc-side" aria-label="Disc size">
+      <fieldset class="section">
+        <legend>Disc</legend>
+        <div class="field"><label for="discD">Disc diameter</label><input id="discD" type="number" min="5" max="1000" step="0.5" inputmode="decimal"><span class="unit">mm</span></div>
+        <div class="field"><label for="shaftD">Shaft diameter</label><input id="shaftD" type="number" min="0" max="500" step="0.1" inputmode="decimal"><span class="unit">mm</span></div>
+        <div class="field"><label for="padOut">Padding at rim</label><input id="padOut" type="number" min="0" max="200" step="0.5" inputmode="decimal"><span class="unit">mm</span></div>
+        <div class="field"><label for="padIn">Padding at shaft</label><input id="padIn" type="number" min="0" max="200" step="0.5" inputmode="decimal"><span class="unit">mm</span></div>
+        <button type="button" id="discReset" class="ghost small">Reset sizes</button>
+        <p class="section-note">Art fills the ring between the two paddings. The shaft hole and the rim are cut in red, hole first. Shaft 0 leaves no hole.</p>
+      </fieldset>
+    </aside>
+
+    <main class="disc-stage">
+      <p class="status" id="discStatus" role="status" aria-atomic="true"></p>
+      <div id="discPreview"></div>
+    </main>
+
+    <aside class="disc-gen" aria-label="Generate">
+      <fieldset class="section" id="sec-gen" aria-label="Generate"></fieldset>
+    </aside>
+  </div>
+
+  <script src="gen/fonts.js?v=2"></script>
+  <script src="gen/core.js?v=2"></script>
+  <script src="gen/text.js?v=2"></script>
+  <script src="gen/combine.js?v=2"></script>
+  <script src="gen/geometric.js?v=2"></script>
+  <script src="gen/waves.js?v=2"></script>
+  <script src="gen/physics.js?v=2"></script>
+  <script src="gen/organic.js?v=2"></script>
+  <script src="gen/textures.js?v=1"></script>
+  <script src="gen/diagram.js?v=3"></script>
+  <script src="gen/presets.js?v=4"></script>
+  <script src="gen/ui.js?v=4"></script>
+  <script src="disc.js?v=1"></script>
+</body>
+</html>

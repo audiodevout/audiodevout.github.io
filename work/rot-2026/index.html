@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,6 +105,16 @@
         <p class="work-page__meta">7 May 2026 · Moshpit of Creation · Groningen, NL</p>
       </header>
 
+      <div class="work-page__media-stack" data-work-media-host>
+        <section class="carousel" data-carousel data-sig="153okln" aria-roledescription="carousel" aria-label="ROT, media">
+          <div class="carousel__track" tabindex="0" aria-label="ROT, 2 items">
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="1 of 2, image" style="--ar: 0.7883"><img src="../../assets/images/exhibitions/rot/rotposter.webp" alt="ROT, image 1 of 2" width="1080" height="1370" loading="eager" fetchpriority="high" decoding="async" /></figure>
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="2 of 2, image" style="--ar: 0.8000"><img src="../../assets/images/exhibitions/rot/rotposter2.webp" alt="ROT, image 2 of 2" width="1080" height="1350" loading="eager" decoding="async" /></figure>
+          </div>
+          <div class="carousel__bar"><button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button><p class="carousel__count"><span data-current>01</span> / 02</p><button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button><span class="carousel__progress" aria-hidden="true"><span></span></span></div>
+        </section>
+      </div>
+
       <div class="work-page__intro" data-work-body-host>
         <p class="work-page__description text-plate">What is rotting beside you? Here's a peek into tonight and the thoughts of some performers. How do we celebrate the revolving? How do we give back to our One Mother Earth?
 
@@ -114,17 +125,6 @@ We're inviting you to ROT – an evening of poetry, music, and art about somethi
 ⫘⫘Rot isn't decay. It's a replacing. The mass stays; something else moves in⫘
 
 Performed the gesture-controlled slow music without the visuals this time.</p>
-      </div>
-
-      <div class="work-page__media-stack" data-work-media-host>
-        <div class="media-grid" role="region" aria-label="ROT images">
-          <div class="media-grid__group media-grid__group--portrait">
-            <ul class="media-grid__row" style="--sum: 1.5883">
-              <li class="media-grid__item" style="--ar: 0.7883"><button type="button" class="media-grid__btn" aria-label="Open ROT — image 1 of 2 fullscreen"><img src="../../assets/images/exhibitions/rot/rotposter.webp" alt="ROT — image 1 of 2" width="1080" height="1370" loading="eager" decoding="async" /></button></li>
-              <li class="media-grid__item" style="--ar: 0.8000"><button type="button" class="media-grid__btn" aria-label="Open ROT — image 2 of 2 fullscreen"><img src="../../assets/images/exhibitions/rot/rotposter2.webp" alt="ROT — image 2 of 2" width="1080" height="1350" loading="eager" decoding="async" /></button></li>
-            </ul>
-          </div>
-        </div>
       </div>
     </article>
   </main>
@@ -140,7 +140,7 @@ Performed the gesture-controlled slow music without the visuals this time.</p>
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>

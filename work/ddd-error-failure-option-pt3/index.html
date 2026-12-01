@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,18 +105,17 @@
         <p class="work-page__meta">March 2025 · Grand Theatre Groningen · Groningen, NL</p>
       </header>
 
-      <div class="work-page__intro" data-work-body-host>
-        <p class="work-page__description text-plate">NAIP European Music Masters (Prince Claus Conservatoire, Iceland University of the Arts) × MADTech (Frank Mohr Institute): four Live Labs on co-making in an open-space model, then a five-day residency at Grand Theatre Groningen (in-person and remote work).</p>
+      <div class="work-page__media-stack" data-work-media-host>
+        <section class="carousel carousel--single" data-carousel data-sig="1v1qxf9" aria-roledescription="carousel" aria-label="Diverse Digital Dimensions: Error – Failure Is an Option, Part Three, media">
+          <div class="carousel__track" tabindex="0" aria-label="Diverse Digital Dimensions: Error – Failure Is an Option, Part Three, 1 item">
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="1 of 1, image" style="--ar: 3.3829"><img src="../../assets/images/exhibitions/diverse-digital-dimensions/Screenshot 2026-06-21 171305.webp" alt="Diverse Digital Dimensions: Error – Failure Is an Option, Part Three" width="3799" height="1123" loading="eager" fetchpriority="high" decoding="async" /></figure>
+          </div>
+          <div class="carousel__bar" hidden><button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button><p class="carousel__count"><span data-current>01</span> / 01</p><button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button><span class="carousel__progress" aria-hidden="true"><span></span></span></div>
+        </section>
       </div>
 
-      <div class="work-page__media-stack" data-work-media-host>
-        <div class="media-grid" role="region" aria-label="Diverse Digital Dimensions: Error – Failure Is an Option, Part Three images">
-          <div class="media-grid__group media-grid__group--landscape">
-            <ul class="media-grid__row" style="--sum: 3.3829">
-              <li class="media-grid__item" style="--ar: 3.3829"><button type="button" class="media-grid__btn" aria-label="Open Diverse Digital Dimensions: Error – Failure Is an Option, Part Three fullscreen"><img src="../../assets/images/exhibitions/diverse-digital-dimensions/Screenshot 2026-06-21 171305.webp" alt="Diverse Digital Dimensions: Error – Failure Is an Option, Part Three" width="3799" height="1123" loading="eager" decoding="async" /></button></li>
-            </ul>
-          </div>
-        </div>
+      <div class="work-page__intro" data-work-body-host>
+        <p class="work-page__description text-plate">NAIP European Music Masters (Prince Claus Conservatoire, Iceland University of the Arts) × MADTech (Frank Mohr Institute): four Live Labs on co-making in an open-space model, then a five-day residency at Grand Theatre Groningen (in-person and remote work).</p>
       </div>
     </article>
   </main>
@@ -131,7 +131,7 @@
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>

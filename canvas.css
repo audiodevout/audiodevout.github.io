@@ -90,3 +90,16 @@
     background: rgba(0, 0, 0, 0.55);
   }
 }
+
+/* About: the CV runs wide, so the ground stays dark further across */
+@media (min-width: 621px) {
+  .page-about .site-canvas::after {
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.75) 60%,
+      rgba(0, 0, 0, 0.45) 85%,
+      rgba(0, 0, 0, 0.25) 100%
+    );
+  }
+}

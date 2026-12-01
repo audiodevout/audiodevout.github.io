@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,24 +105,21 @@
         
       </header>
 
-      <div class="work-page__intro" data-work-body-host>
-        <p class="work-page__description text-plate"></p>
+      <div class="work-page__media-stack" data-work-media-host>
+        <section class="carousel" data-carousel data-sig="m8zj4o" aria-roledescription="carousel" aria-label="Surveillance, media">
+          <div class="carousel__track" tabindex="0" aria-label="Surveillance, 5 items">
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="1 of 5, image" style="--ar: 1.7778"><img src="../../assets/images/visual/surveillance/surveillance-01.webp" alt="Surveillance, image 1 of 5" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async" /></figure>
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="2 of 5, image" style="--ar: 1.7778"><img src="../../assets/images/visual/surveillance/surveillance-02.webp" alt="Surveillance, image 2 of 5" width="1920" height="1080" loading="eager" decoding="async" /></figure>
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="3 of 5, image" style="--ar: 1.7778"><img src="../../assets/images/visual/surveillance/surveillance-03.webp" alt="Surveillance, image 3 of 5" width="1920" height="1080" loading="lazy" decoding="async" /></figure>
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="4 of 5, image" style="--ar: 1.7778"><img src="../../assets/images/visual/surveillance/surveillance-04.webp" alt="Surveillance, image 4 of 5" width="1920" height="1080" loading="lazy" decoding="async" /></figure>
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="5 of 5, image" style="--ar: 1.7778"><img src="../../assets/images/visual/surveillance/surveillance-05.webp" alt="Surveillance, image 5 of 5" width="1920" height="1080" loading="lazy" decoding="async" /></figure>
+          </div>
+          <div class="carousel__bar"><button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button><p class="carousel__count"><span data-current>01</span> / 05</p><button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button><span class="carousel__progress" aria-hidden="true"><span></span></span></div>
+        </section>
       </div>
 
-      <div class="work-page__media-stack" data-work-media-host>
-        <div class="media-grid" role="region" aria-label="Surveillance images">
-          <div class="media-grid__group media-grid__group--landscape">
-            <ul class="media-grid__row" style="--sum: 5.3333">
-              <li class="media-grid__item" style="--ar: 1.7778"><button type="button" class="media-grid__btn" aria-label="Open Surveillance — image 1 of 5 fullscreen"><img src="../../assets/images/visual/surveillance/surveillance-01.webp" alt="Surveillance — image 1 of 5" width="1920" height="1080" loading="eager" decoding="async" /></button></li>
-              <li class="media-grid__item" style="--ar: 1.7778"><button type="button" class="media-grid__btn" aria-label="Open Surveillance — image 2 of 5 fullscreen"><img src="../../assets/images/visual/surveillance/surveillance-02.webp" alt="Surveillance — image 2 of 5" width="1920" height="1080" loading="eager" decoding="async" /></button></li>
-              <li class="media-grid__item" style="--ar: 1.7778"><button type="button" class="media-grid__btn" aria-label="Open Surveillance — image 3 of 5 fullscreen"><img src="../../assets/images/visual/surveillance/surveillance-03.webp" alt="Surveillance — image 3 of 5" width="1920" height="1080" loading="eager" decoding="async" /></button></li>
-            </ul>
-            <ul class="media-grid__row" style="--sum: 3.5556">
-              <li class="media-grid__item" style="--ar: 1.7778"><button type="button" class="media-grid__btn" aria-label="Open Surveillance — image 4 of 5 fullscreen"><img src="../../assets/images/visual/surveillance/surveillance-04.webp" alt="Surveillance — image 4 of 5" width="1920" height="1080" loading="lazy" decoding="async" /></button></li>
-              <li class="media-grid__item" style="--ar: 1.7778"><button type="button" class="media-grid__btn" aria-label="Open Surveillance — image 5 of 5 fullscreen"><img src="../../assets/images/visual/surveillance/surveillance-05.webp" alt="Surveillance — image 5 of 5" width="1920" height="1080" loading="lazy" decoding="async" /></button></li>
-            </ul>
-          </div>
-        </div>
+      <div class="work-page__intro" data-work-body-host>
+        <p class="work-page__description text-plate"></p>
       </div>
     </article>
   </main>
@@ -137,7 +135,7 @@
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>

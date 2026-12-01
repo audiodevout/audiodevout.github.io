@@ -128,119 +128,133 @@ function relativeAssetFromWorkPage(src) {
   return "../../" + normalized;
 }
 
-/* Mirrors portfolioStrip.build() in js/viewer.js — strip of images, hydrated at runtime */
-/* Wide / square / tall groups, no hero (data order kept inside each).
-   Mirrored in js/viewer.js groupWorkImages(). */
-function groupWorkImages(images, shapeOrder) {
-  if (images.length === 0) return [];
-  function shapeOf(src) {
-    var d = imageSize(path.join(root, normalizeAssetPath(src)));
-    if (!d || !d[1]) return "landscape";
-    var ar = d[0] / d[1];
-    if (ar > 1.15) return "landscape";
-    if (ar < 0.87) return "portrait";
-    return "square";
+/* ---------- Media carousel (mirrors js/carousel.js build()) ---------- */
+var videoSize = require("./lib/video-size");
+
+function isYoutubeUrl(url) {
+  return typeof url === "string" && (url.indexOf("youtube") !== -1 || url.indexOf("youtu.be") !== -1);
+}
+
+function youtubeId(url) {
+  if (url.indexOf("youtube.com") !== -1) {
+    var m = /[?&]v=([^&#]+)/.exec(url);
+    return m ? m[1] : "";
   }
-  var groups = [];
-  var rest = images;
-  (shapeOrder || ["landscape", "square", "portrait"]).forEach(function (kind) {
-    var list = rest.filter(function (src) {
-      return shapeOf(src) === kind;
-    });
-    if (list.length) groups.push({ kind: kind, items: list });
+  if (url.indexOf("youtu.be/") !== -1) return url.split("/").pop().split("?")[0];
+  return "";
+}
+
+/* Order: heroVideo, images (data order), other local videos, YouTube.
+   Mirrored in js/carousel.js mediaList(). */
+function carouselMedia(item) {
+  var out = [];
+  var hero = item.heroVideo || "";
+  var videos = Array.isArray(item.videos) ? item.videos : [];
+  var alts = item.imageAlts || {};
+  if (hero && !isYoutubeUrl(hero)) out.push({ type: "video", src: hero });
+  (item.images || []).forEach(function (src) {
+    if (typeof src === "string" && src) out.push({ type: "image", src: src, alt: alts[src] || "" });
   });
-  return groups;
+  var youtube = [];
+  videos.forEach(function (url) {
+    if (!url || url === hero) return;
+    if (isYoutubeUrl(url)) {
+      var id = youtubeId(url);
+      if (id) youtube.push({ type: "youtube", id: id });
+    } else {
+      out.push({ type: "video", src: url });
+    }
+  });
+  return out.concat(youtube);
 }
 
-var ROW_MAX = { landscape: 3, square: 3, portrait: 4 };
-
-/* Balanced rows: 11 wide images at 3 per row → 3,3,3,2 */
-function splitRows(list, max) {
-  var n = list.length;
-  var rowCount = Math.ceil(n / (max || 3));
-  var rows = [];
-  var start = 0;
-  for (var r = 0; r < rowCount; r++) {
-    var count = Math.floor(n / rowCount) + (r < n % rowCount ? 1 : 0);
-    rows.push(list.slice(start, start + count));
-    start += count;
-  }
-  return rows;
+function carouselSignature(list) {
+  var str = list.map(function (m) { return m.type + ":" + (m.src || m.id); }).join("|");
+  var h = 5381;
+  for (var i = 0; i < str.length; i++) h = ((h * 33) ^ str.charCodeAt(i)) >>> 0;
+  return h.toString(36);
 }
 
-/* Optional heroVideo — mirrors renderWorkMediaStack in js/work-detail.js */
-function buildHeroVideoHtml(item) {
-  if (!item.heroVideo) return "";
+function mediaDims(m) {
+  if (!m.src) return null;
+  var file = path.join(root, normalizeAssetPath(m.src));
+  return m.type === "video" ? videoSize(file) : imageSize(file);
+}
+
+function pad2(n) {
+  return (n < 10 ? "0" : "") + n;
+}
+
+function buildCarouselHtml(item, title) {
+  var list = carouselMedia(item);
+  if (!list.length) return "";
+  var label = title || "Untitled";
+  var total = list.length;
+  var slides = list
+    .map(function (m, i) {
+      var dims = mediaDims(m);
+      var ar = m.type === "youtube" ? 16 / 9 : dims && dims[1] ? dims[0] / dims[1] : m.type === "video" ? 9 / 16 : 1.5;
+      var sizeAttrs = dims ? ' width="' + dims[0] + '" height="' + dims[1] + '"' : "";
+      var inner;
+      if (m.type === "image") {
+        var alt = m.alt || (total > 1 ? label + ", image " + (i + 1) + " of " + total : label);
+        inner =
+          '<img src="' + escapeHtml(relativeAssetFromWorkPage(m.src)) + '" alt="' + escapeHtml(alt) + '"' + sizeAttrs +
+          ' loading="' + (i < 2 ? "eager" : "lazy") + '"' + (i === 0 ? ' fetchpriority="high"' : "") + ' decoding="async" />';
+      } else if (m.type === "video") {
+        inner =
+          '<video src="' + escapeHtml(relativeAssetFromWorkPage(m.src)) + '#t=0.1"' + sizeAttrs +
+          ' preload="none" playsinline loop controls></video>';
+      } else {
+        inner =
+          '<a class="carousel__yt" href="https://www.youtube.com/watch?v=' + escapeHtml(m.id) + '" data-youtube="' + escapeHtml(m.id) +
+          '" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>';
+      }
+      return (
+        '<figure class="carousel__slide carousel__slide--' + m.type + '" role="group" aria-roledescription="slide" aria-label="' +
+        (i + 1) + " of " + total + ", " + (m.type === "image" ? "image" : "video") + '" style="--ar: ' + ar.toFixed(4) + '">' +
+        inner + "</figure>"
+      );
+    })
+    .join("\n            ");
+  var bar =
+    '<div class="carousel__bar"' + (total < 2 ? " hidden" : "") + ">" +
+    '<button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button>' +
+    '<p class="carousel__count"><span data-current>01</span> / ' + pad2(total) + "</p>" +
+    '<button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button>' +
+    '<span class="carousel__progress" aria-hidden="true"><span></span></span>' +
+    "</div>";
   return (
-    '<figure class="work-page__figure work-page__figure--video work-page__figure--hero"><video src="' +
-    escapeHtml(relativeAssetFromWorkPage(item.heroVideo)) +
-    '" controls loop playsinline preload="metadata"></video></figure>\n        '
+    '<section class="carousel' + (total === 1 ? " carousel--single" : "") + '" data-carousel data-sig="' + carouselSignature(list) +
+    '" aria-roledescription="carousel" aria-label="' + escapeHtml(label) + ', media">\n          ' +
+    '<div class="carousel__track" tabindex="0" aria-label="' + escapeHtml(label) + ", " + total + (total === 1 ? " item" : " items") + '">\n            ' +
+    slides +
+    "\n          </div>\n          " +
+    bar +
+    "\n        </section>"
   );
+}
+
+/* Bandcamp players sit below the carousel (mirrors renderWorkMediaStack) */
+function buildBandcampHtml(item) {
+  return (item.bandcampTracks || [])
+    .map(function (t) {
+      var src = t.albumId
+        ? "https://bandcamp.com/EmbeddedPlayer/album=" + t.albumId + "/size=large/bgcol=000000/linkcol=ffffff/tracklist=true/transparent=true/"
+        : "https://bandcamp.com/EmbeddedPlayer/track=" + t.trackId + "/size=large/bgcol=000000/linkcol=ffffff/tracklist=true/artwork=large/transparent=true/";
+      return (
+        '<figure class="work-page__figure work-page__figure--bandcamp"><div class="work-page__embed work-page__embed--bandcamp">' +
+        '<iframe src="' + escapeHtml(src) + '" title="' + escapeHtml(t.title || "Bandcamp") + '" class="lightbox__iframe--bandcamp" style="border:0" width="350" height="' +
+        (t.albumId ? 640 : 472) + '" loading="lazy"></iframe></div></figure>'
+      );
+    })
+    .join("\n        ");
 }
 
 function buildMediaStackHtml(item, title) {
-  var heroHtml = buildHeroVideoHtml(item);
-  var images = Array.isArray(item.images) ? item.images : [];
-  if (images.length === 0) return heroHtml;
-  var label = title || "Untitled";
-  var total = images.length;
-  var index = 0;
-  var groupsHtml = groupWorkImages(images, item.shapeOrder)
-    .map(function (group) {
-      var rowsHtml = splitRows(group.items, ROW_MAX[group.kind])
-        .map(function (row) {
-          var sum = 0;
-          var lis = row
-            .map(function (src) {
-              var i = index++;
-              var alt = total > 1 ? label + " — image " + (i + 1) + " of " + total : label;
-              var dims = imageSize(path.join(root, normalizeAssetPath(src)));
-              var ar = dims ? dims[0] / dims[1] : 1.5;
-              sum += ar;
-              var sizeAttrs = dims ? ' width="' + dims[0] + '" height="' + dims[1] + '"' : "";
-              return (
-                '<li class="media-grid__item" style="--ar: ' +
-                ar.toFixed(4) +
-                '"><button type="button" class="media-grid__btn" aria-label="Open ' +
-                escapeHtml(alt) +
-                ' fullscreen"><img src="' +
-                escapeHtml(relativeAssetFromWorkPage(src)) +
-                '" alt="' +
-                escapeHtml(alt) +
-                '"' +
-                sizeAttrs +
-                ' loading="' +
-                (i < 3 ? "eager" : "lazy") +
-                '" decoding="async" /></button></li>'
-              );
-            })
-            .join("\n              ");
-          return (
-            '<ul class="media-grid__row" style="--sum: ' +
-            sum.toFixed(4) +
-            '">\n              ' +
-            lis +
-            "\n            </ul>"
-          );
-        })
-        .join("\n            ");
-      return (
-        '<div class="media-grid__group media-grid__group--' +
-        group.kind +
-        '">\n            ' +
-        rowsHtml +
-        "\n          </div>"
-      );
-    })
-    .join("\n          ");
-  return (
-    heroHtml +
-    '<div class="media-grid" role="region" aria-label="' +
-    escapeHtml(label) +
-    ' images">\n          ' +
-    groupsHtml +
-    "\n        </div>"
-  );
+  var carousel = buildCarouselHtml(item, title);
+  var bandcamp = buildBandcampHtml(item);
+  return carousel + (carousel && bandcamp ? "\n        " : "") + bandcamp;
 }
 
 function collectWorkItems() {

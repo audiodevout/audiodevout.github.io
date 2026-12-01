@@ -1,0 +1,109 @@
+/* prado/style.css: only the 3D viewer. Page layout, type and colour come from the site CSS. */
+
+.work-page__figure.prado-viewer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 420px;
+  margin: 0 0 var(--space-8);
+  background: radial-gradient(120% 90% at 50% 40%, #1a1a1a 0%, #050505 70%);
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .work-page__figure.prado-viewer { min-height: 60vh; }
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+  cursor: grab;
+}
+#stage:active { cursor: grabbing; }
+#stage:focus-visible { outline: 1px solid var(--color-text); outline-offset: -1px; }
+
+.prado-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(260px, 70%);
+  transition: opacity 0.6s;
+}
+.prado-loading.is-out { opacity: 0; pointer-events: none; }
+.prado-loading .loading__label {
+  margin: 0 0 0.6rem;
+  font-size: var(--text-meta);
+  letter-spacing: var(--letter-spacing-stamp);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.prado-loading__bar { display: block; height: 2px; background: var(--color-border); }
+.prado-loading__fill { display: block; height: 100%; width: 0; background: var(--color-text); transition: width 0.2s linear; }
+
+.prado-viewer__hint {
+  position: absolute;
+  right: var(--space-4);
+  top: var(--space-4);
+  margin: 0;
+  font-size: var(--text-meta);
+  letter-spacing: var(--letter-spacing-stamp);
+  text-transform: uppercase;
+  color: var(--color-muted);
+  text-align: right;
+  transition: opacity 1s;
+  pointer-events: none;
+}
+.prado-viewer__hint.is-out { opacity: 0; }
+
+.prado-viewer__controls {
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.prado-viewer__label {
+  margin-right: 2px;
+  font-size: var(--text-meta);
+  letter-spacing: var(--letter-spacing-stamp);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.prado-viewer__sep { width: 10px; }
+
+.prado-btn {
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  font-size: var(--text-meta);
+  line-height: 1;
+  letter-spacing: var(--letter-spacing-stamp);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.prado-btn:hover,
+.prado-btn:focus-visible { border-color: var(--color-text); outline: none; }
+.prado-btn[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+
+/* Layout sheet is a white drawing; keep it on paper and link it to the PDF */
+.prado-sheet .media-grid__btn { background: #fff; }
+
+@media (max-width: 620px) {
+  .work-page__figure.prado-viewer { aspect-ratio: 4 / 5; min-height: 0; }
+  .prado-viewer__hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prado-loading, .prado-viewer__hint { transition: none; }
+}

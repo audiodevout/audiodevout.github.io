@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="A 1950s Leitz Prado slide projector, opened up and rebuilt: a salvaged Prusa stepper motor and Einsy RAMBo board spin an engraved red acrylic disc through the gate. Interactive 3D model. By Atharva Gupta." />
+  <link rel="canonical" href="https://atharvagupta.net/prado/" />
+  <meta property="og:site_name" content="Atharva Gupta" />
+  <meta property="og:title" content="Rendered in Light, next version — Atharva Gupta" />
+  <meta property="og:description" content="A Leitz Prado slide projector with a salvaged 3D-printer motor spinning an engraved acrylic disc through the gate. Spin it around in 3D." />
+  <meta property="og:image" content="https://atharvagupta.net/prado/assets/render_hero.webp" />
+  <meta property="og:url" content="https://atharvagupta.net/prado/" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#000000" />
+  <title>Rendered in Light, next version (working title) — Atharva Gupta</title>
+  <link rel="icon" href="../assets/icons/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+  <link rel="preload" as="image" href="../assets/images/collage/sculpt1.webp" type="image/webp" fetchpriority="high" />
+  <link rel="stylesheet" href="../fonts.css" />
+  <link rel="stylesheet" href="../reset.css" />
+  <link rel="stylesheet" href="../tokens.css" />
+  <link rel="stylesheet" href="../layout.css" />
+  <link rel="stylesheet" href="../canvas.css" />
+  <link rel="stylesheet" href="../components.css" />
+  <link rel="stylesheet" href="../animations.css" />
+  <link rel="stylesheet" href="../work/work-page.css" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="speculationrules">
+{
+  "prerender": [{
+    "where": {
+      "and": [
+        { "href_matches": "/*" },
+        { "not": { "href_matches": "/admin/*" } },
+        { "not": { "href_matches": "/thesis/*" } },
+        { "not": { "selector_matches": "[target=_blank]" } }
+      ]
+    },
+    "eagerness": "moderate"
+  }]
+}
+  </script>
+  <script>
+    if (location.protocol !== "file:") {
+      var gc = document.createElement("script");
+      gc.async = true;
+      gc.src = "https://gc.zgo.at/count.js";
+      gc.setAttribute("data-goatcounter", "https://atharvagupta.goatcounter.com/count");
+      document.head.appendChild(gc);
+    }
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../smallcuts/vendor/three.module.js",
+      "three/addons/": "../smallcuts/vendor/addons/"
+    }
+  }
+  </script>
+</head>
+<body class="page-work">
+  <div class="site-canvas" aria-hidden="true">
+  </div>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="../index.html" class="site-brand" aria-label="Home"><span class="site-brand__title"><span class="fx-negative">Atharva Gupta</span></span></a>
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Site navigation">
+          <a href="../index.html" class="nav-link">Home</a>
+          <a href="../gallery.html" class="nav-link">Gallery</a>
+          <a href="../exhibitions.html" class="nav-link">Exhibitions</a>
+          <a href="../about.html" class="nav-link">About</a>
+        </nav>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav
+    id="mobile-nav"
+    class="nav-overlay"
+    aria-hidden="true"
+    aria-label="Mobile navigation"
+  >
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="../gallery.html" class="nav-link">Gallery</a>
+    <a href="../exhibitions.html" class="nav-link">Exhibitions</a>
+    <a href="../about.html" class="nav-link">About</a>
+  </nav>
+
+  <main class="main work-page" role="main">
+    <div class="work-page__toolbar">
+      <a class="work-page__back" href="../work/small-cuts/">← Rendered in Light; Small Cuts</a>
+    </div>
+
+    <article class="work-page__article">
+      <header class="work-page__header">
+        <h1 class="work-page__title">Prado, opened</h1>
+        <p class="work-page__category">Rendered in Light · next version (title tbd)</p>
+      </header>
+
+      <figure class="work-page__figure prado-viewer" aria-label="Interactive 3D model of the modified projector">
+        <canvas id="stage" tabindex="0" aria-label="3D model. Drag to turn it, scroll or pinch to zoom, right-drag or two fingers to move."></canvas>
+
+        <div id="loading" class="prado-loading">
+          <p class="loading__label">Loading model</p>
+          <span class="prado-loading__bar"><span id="bar" class="prado-loading__fill"></span></span>
+        </div>
+
+        <p class="prado-viewer__hint" id="hint">Drag to turn · scroll or pinch to zoom · right-drag to move</p>
+
+        <div class="prado-viewer__controls" role="group" aria-label="Viewer controls">
+          <span class="prado-viewer__label">Disc</span>
+          <button type="button" class="prado-btn" data-spin="0" aria-pressed="false">Stop</button>
+          <button type="button" class="prado-btn" data-spin="1" aria-pressed="true">Slow</button>
+          <button type="button" class="prado-btn" data-spin="2" aria-pressed="false">Fast</button>
+          <span class="prado-viewer__sep" aria-hidden="true"></span>
+          <button type="button" class="prado-btn" id="btn-auto" aria-pressed="true">Turntable</button>
+          <button type="button" class="prado-btn" id="btn-reset">Reset view</button>
+        </div>
+      </figure>
+      <noscript><p class="work-page__description">The 3D model needs JavaScript and WebGL. The renders below still work.</p></noscript>
+
+      <div class="work-page__intro">
+        <p class="work-page__description text-plate">The next version of <a href="../work/small-cuts/">Rendered in Light</a> moves from the Kodak carousel to a Leitz Prado, a small German slide projector from the 1950s. Its fan, bulb and slide changer have come out. A stepper motor and the control board from a Prusa 3D printer have gone in, and instead of a single slide the gate now holds a spinning, engraved disc of red acrylic.</p>
+
+        <h2 class="work-page__subhead">Made to be opened</h2>
+        <p class="work-page__description text-plate">The Prado is easy to take apart. The lamp housing lifts off, the condenser lenses drop out, the slide changer slides out sideways, and the whole machine is held together with a handful of plain screws that an ordinary screwdriver reaches. Nothing is glued shut and nothing is hidden behind clips that snap. It was built so that whoever owned it could change a bulb, clean a lens or swap a worn part themselves.</p>
+        <p class="work-page__description text-plate">That openness is what makes this version possible. With the slide changer gone there is an empty gap in the light path, about nine millimetres wide, exactly where the image used to be. It almost looks as if it was left there on purpose, waiting for something like this.</p>
+
+        <h2 class="work-page__subhead">What went in</h2>
+        <p class="work-page__description text-plate">A pancake NEMA 17 stepper motor is bolted to the flat side of the lamp housing on a printed bracket. A rigid shaft coupler carries a 3 mm red cast acrylic disc, 203 mm across, through the gate. Twelve drawings from the Small Cuts series are laser-engraved in a ring around it. The Einsy RAMBo board that once drove the printer sits on the other side of the housing and now turns the disc, slowly or very fast, so the projector throws a moving image instead of a still one.</p>
+
+        <h2 class="work-page__subhead">A temporal collaboration</h2>
+        <p class="work-page__description text-plate">It is probably not quite right to call it a collaboration. Whoever designed and assembled this projector seventy years ago could not have imagined a 3D-printer motor in their gate. But it feels like one: a strange collaboration across time between them and me, carried by the decisions they made about screws, access and repair. Their care about how the thing comes apart is what lets me put something new into it.</p>
+      </div>
+
+      <div class="work-page__links">
+        <a class="work-page__link" href="./assets/layout_sheet_A3.pdf" target="_blank" rel="noopener">A3 layout sheet (PDF) ↗</a>
+        <a class="work-page__link" href="../work/small-cuts/">Rendered in Light; Small Cuts</a>
+      </div>
+
+      <div class="work-page__media-stack">
+        <div class="media-grid" role="region" aria-label="Prado, opened renders">
+          <div class="media-grid__group media-grid__group--landscape">
+            <ul class="media-grid__row" style="--sum: 1.5">
+              <li class="media-grid__item" style="--ar: 1.5"><a class="media-grid__btn" href="./assets/render_hero.webp"><img src="./assets/render_hero.webp" alt="Render of the Prado with the red engraved disc on its side and the motor behind it" loading="lazy" width="2000" height="1333"></a></li>
+            </ul>
+            <ul class="media-grid__row" style="--sum: 3">
+              <li class="media-grid__item" style="--ar: 1.5"><a class="media-grid__btn" href="./assets/render_detail.webp"><img src="./assets/render_detail.webp" alt="Close-up of the stepper motor, printed bracket and shaft coupler" loading="lazy" width="2000" height="1333"></a></li>
+              <li class="media-grid__item" style="--ar: 1.5"><a class="media-grid__btn" href="./assets/render_einsy.webp"><img src="./assets/render_einsy.webp" alt="The Einsy RAMBo board mounted on the other side of the lamp housing" loading="lazy" width="2000" height="1333"></a></li>
+            </ul>
+            <ul class="media-grid__row" style="--sum: 3">
+              <li class="media-grid__item" style="--ar: 1.5"><a class="media-grid__btn" href="./assets/render_rear.webp"><img src="./assets/render_rear.webp" alt="Rear three-quarter view with the motor cable running around the housing" loading="lazy" width="2000" height="1333"></a></li>
+              <li class="media-grid__item" style="--ar: 1.5"><a class="media-grid__btn" href="./assets/render_front.webp"><img src="./assets/render_front.webp" alt="Front view looking into the lens with the disc behind it" loading="lazy" width="2000" height="1333"></a></li>
+            </ul>
+          </div>
+          <div class="media-grid__group media-grid__group--landscape">
+            <h2 class="work-page__subhead">Layout</h2>
+            <ul class="media-grid__row" style="--sum: 1.4143">
+              <li class="media-grid__item prado-sheet" style="--ar: 1.4143"><a class="media-grid__btn" href="./assets/layout_sheet_A3.pdf" target="_blank" rel="noopener"><img src="./assets/layout_sheet.webp" alt="A3 layout sheet with four dimensioned views, a perspective render and the parts list" loading="lazy" width="2400" height="1697"></a></li>
+            </ul>
+            <p class="work-page__category">A3 layout sheet. Work in progress: the projector's dimensions are taken from photographs.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__copy">Atharva Gupta © 2026</p>
+  </footer>
+
+  <script>
+    if (location.protocol === 'file:') document.querySelector('.loading__label').textContent = 'Open via a local server (npm run dev)';
+  </script>
+  <script src="../js/canvasLayers.parts.js"></script>
+  <script src="../js/canvas-parallax.js"></script>
+  <script src="../js/router.js"></script>
+  <script src="../js/nav.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

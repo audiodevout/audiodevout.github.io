@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,12 +105,17 @@
         
       </header>
 
-      <div class="work-page__intro" data-work-body-host>
-        <p class="work-page__description text-plate">In this project I used positional instancing through the particlesGPU tool, and used the default lookups to manipulate values and create some customisable 3d patterns! These are just some simple tricks to get you started with the particlesGPU tool which seemed very complicated to me in the beginning. Remember that TouchDesigner is extremely versatile so you can add all sorts of stuff in here and manipulate it as you wish!</p>
+      <div class="work-page__media-stack" data-work-media-host>
+        <section class="carousel carousel--single" data-carousel data-sig="ez3tm7" aria-roledescription="carousel" aria-label="Noise Sculpting with ParticlesGPU - Part 5, media">
+          <div class="carousel__track" tabindex="0" aria-label="Noise Sculpting with ParticlesGPU - Part 5, 1 item">
+            <figure class="carousel__slide carousel__slide--youtube" role="group" aria-roledescription="slide" aria-label="1 of 1, video" style="--ar: 1.7778"><a class="carousel__yt" href="https://www.youtube.com/watch?v=kcZH2zcHANc" data-youtube="kcZH2zcHANc" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figure>
+          </div>
+          <div class="carousel__bar" hidden><button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button><p class="carousel__count"><span data-current>01</span> / 01</p><button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button><span class="carousel__progress" aria-hidden="true"><span></span></span></div>
+        </section>
       </div>
 
-      <div class="work-page__media-stack" data-work-media-host>
-        
+      <div class="work-page__intro" data-work-body-host>
+        <p class="work-page__description text-plate">In this project I used positional instancing through the particlesGPU tool, and used the default lookups to manipulate values and create some customisable 3d patterns! These are just some simple tricks to get you started with the particlesGPU tool which seemed very complicated to me in the beginning. Remember that TouchDesigner is extremely versatile so you can add all sorts of stuff in here and manipulate it as you wish!</p>
       </div>
     </article>
   </main>
@@ -125,7 +131,7 @@
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>

@@ -131,7 +131,7 @@
       "color": "amber",
       "year": "2026",
       "description": "A play with magic lanterns: laser-cut acrylic slides carrying TouchDesigner artwork, thrown as light and shadow through a Kodak Carousel S-AV 2000 slide projector.",
-      "fullDescription": "Small Cuts is a light installation that writes with shadow, and the first version of an ongoing series, Rendered in Light. It returns to the magic lantern, one of the oldest machines for projecting images, and feeds it artwork that began on a screen.\n\nGenerative drawings made in TouchDesigner are laser-cut and etched into acrylic, turning pixels into physical slides. Loaded into a Kodak Carousel S-AV 2000 slide projector, the slides send the patterns back out as light: enlarged, softened by the lens, and cast across walls, bodies and the room.\n\nThe work sits between the digital and the analogue. A process that lives in real time on a computer is fixed into a material object, and then released again by the oldest kind of projection, where light simply passes through a cut surface and the image appears in its shadow.\n\nCredits\n\nThanks to Maximilian Lana and Marinus Paul for the laser-cutting and slide-making techniques.",
+      "fullDescription": "Small Cuts is a light installation that writes with shadow, and the first version of an ongoing series, Rendered in Light. It returns to the magic lantern, one of the oldest machines for projecting images, and feeds it artwork that began on a screen.\n\nGenerative drawings made in TouchDesigner are laser-cut and etched into acrylic, turning pixels into physical slides. Loaded into a Kodak Carousel S-AV 2000 slide projector, the slides send the patterns back out as light: enlarged, softened by the lens, and cast across walls, bodies and the room.\n\nThe work sits between the digital and the analogue. A process that lives in real time on a computer is fixed into a material object, and then released again by the oldest kind of projection, where light simply passes through a cut surface and the image appears in its shadow.\n\nCredits\n\nThanks to Maximilian Lana and Marinus Paul for the laser-cutting and slide-making techniques.\n\nFuture directions\n\nThe next version of Rendered in Light (title still to be decided) moves to a Leitz Prado, a small slide projector from the 1950s that is unusually easy to open up: the lamp housing lifts off, the lenses drop out and everything is held by a few plain screws. With its fan, bulb and slide changer removed, a stepper motor and control board salvaged from a Prusa 3D printer now spin an engraved red acrylic disc through the gate where the slide used to sit, so the projector throws a moving image instead of a still one. It feels like a strange collaboration across time with whoever designed and built the projector, made possible by how carefully it was made to come apart. The modified projector can be turned around in 3D below.",
       "medium": "Laser-cut acrylic slides, slide projection, light",
       "technical": "TouchDesigner, laser cutting and etching, Kodak Carousel S-AV 2000",
       "themes": "Magic lanterns, shadow, light, digital to analogue",
@@ -159,7 +159,17 @@
       "videos": [
         "./assets/video/rendered-in-light-small-cuts-1.mp4",
         "./assets/video/rendered-in-light-small-cuts-2.mp4"
-      ]
+      ],
+      "urls": {
+        "link": "./smallcuts/",
+        "linkLabel": "Walk through it in 3D ↗",
+        "links": [
+          {
+            "url": "./prado/",
+            "label": "Next version: the modified projector in 3D ↗"
+          }
+        ]
+      }
     },
     {
       "id": "road-paint",

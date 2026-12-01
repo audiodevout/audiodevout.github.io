@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,12 +105,17 @@
         
       </header>
 
-      <div class="work-page__intro" data-work-body-host>
-        <p class="work-page__description text-plate">Here's a video about creating contours using variations of ramps, noise and displace tops. Some of the effects look just like the drawings I used to make in my free time. Also very nice to create a very analog hand-drawn effects with a digital twist.</p>
+      <div class="work-page__media-stack" data-work-media-host>
+        <section class="carousel carousel--single" data-carousel data-sig="od92ld" aria-roledescription="carousel" aria-label="Contour Experiments, media">
+          <div class="carousel__track" tabindex="0" aria-label="Contour Experiments, 1 item">
+            <figure class="carousel__slide carousel__slide--youtube" role="group" aria-roledescription="slide" aria-label="1 of 1, video" style="--ar: 1.7778"><a class="carousel__yt" href="https://www.youtube.com/watch?v=DPWZV4OTAn4" data-youtube="DPWZV4OTAn4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></figure>
+          </div>
+          <div class="carousel__bar" hidden><button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button><p class="carousel__count"><span data-current>01</span> / 01</p><button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button><span class="carousel__progress" aria-hidden="true"><span></span></span></div>
+        </section>
       </div>
 
-      <div class="work-page__media-stack" data-work-media-host>
-        
+      <div class="work-page__intro" data-work-body-host>
+        <p class="work-page__description text-plate">Here's a video about creating contours using variations of ramps, noise and displace tops. Some of the effects look just like the drawings I used to make in my free time. Also very nice to create a very analog hand-drawn effects with a digital twist.</p>
       </div>
     </article>
   </main>
@@ -125,7 +131,7 @@
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>

@@ -59,6 +59,7 @@
     if (kind === 'exhibition') {
       return {
         id: item.id,
+        kind: kind,
         title: item.title || '',
         category: item.role || '',
         fullDescription: item.fullDescription || item.description || '',
@@ -75,8 +76,14 @@
 
     return {
       id: item.id,
+      kind: kind,
       title: item.title || '',
       category: item.category || '',
+      year: item.year != null ? String(item.year) : '',
+      date: item.date || '',
+      youtubeDate: item.youtubeDate || '',
+      dimensions: item.dimensions || '',
+      technology: item.technology || '',
       fullDescription: item.fullDescription || item.description || '',
       images: item.images || [],
       videos: item.videos || [],

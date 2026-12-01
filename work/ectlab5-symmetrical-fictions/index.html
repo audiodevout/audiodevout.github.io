@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../../components.css" />
   <link rel="stylesheet" href="../../animations.css" />
   <link rel="stylesheet" href="../../work/work-page.css" />
+  <link rel="stylesheet" href="../../work/carousel.css" />
   <script type="speculationrules">
 {
   "prerender": [{
@@ -104,23 +105,21 @@
         <p class="work-page__meta">20-21 November 2025 · Baltan Laboratories · Eindhoven, NL</p>
       </header>
 
-      <div class="work-page__intro" data-work-body-host>
-        <p class="work-page__description text-plate">Talk at the 5th ECT Lab+ (Baltan Laboratories): Symmetrical Fictions—technology, contemporary art, and speculative research.</p>
+      <div class="work-page__media-stack" data-work-media-host>
+        <section class="carousel" data-carousel data-sig="ly1kj4" aria-roledescription="carousel" aria-label="5th European Culture and Technology Lab+ Annual Conference, media">
+          <div class="carousel__track" tabindex="0" aria-label="5th European Culture and Technology Lab+ Annual Conference, 5 items">
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="1 of 5, image" style="--ar: 1.7737"><img src="../../assets/images/exhibitions/5th-european-culture-and-technology-lab/ect5.webp" alt="5th European Culture and Technology Lab+ Annual Conference, image 1 of 5" width="2116" height="1193" loading="eager" fetchpriority="high" decoding="async" /></figure>
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="2 of 5, image" style="--ar: 1.4993"><img src="../../assets/images/exhibitions/5th-european-culture-and-technology-lab/ect.webp" alt="5th European Culture and Technology Lab+ Annual Conference, image 2 of 5" width="2048" height="1366" loading="eager" decoding="async" /></figure>
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="3 of 5, image" style="--ar: 1.4993"><img src="../../assets/images/exhibitions/5th-european-culture-and-technology-lab/ect1.webp" alt="5th European Culture and Technology Lab+ Annual Conference, image 3 of 5" width="2048" height="1366" loading="lazy" decoding="async" /></figure>
+            <figure class="carousel__slide carousel__slide--image" role="group" aria-roledescription="slide" aria-label="4 of 5, image" style="--ar: 1.4993"><img src="../../assets/images/exhibitions/5th-european-culture-and-technology-lab/ect2.webp" alt="5th European Culture and Technology Lab+ Annual Conference, image 4 of 5" width="2048" height="1366" loading="lazy" decoding="async" /></figure>
+            <figure class="carousel__slide carousel__slide--video" role="group" aria-roledescription="slide" aria-label="5 of 5, video" style="--ar: 1.7778"><video src="../../assets/video/symmetrical-fictions-1.mp4#t=0.1" width="1920" height="1080" preload="none" playsinline loop controls></video></figure>
+          </div>
+          <div class="carousel__bar"><button type="button" class="carousel__step" data-step="-1" aria-label="Previous">←</button><p class="carousel__count"><span data-current>01</span> / 05</p><button type="button" class="carousel__step" data-step="1" aria-label="Next">→</button><span class="carousel__progress" aria-hidden="true"><span></span></span></div>
+        </section>
       </div>
 
-      <div class="work-page__media-stack" data-work-media-host>
-        <div class="media-grid" role="region" aria-label="5th European Culture and Technology Lab+ Annual Conference images">
-          <div class="media-grid__group media-grid__group--landscape">
-            <ul class="media-grid__row" style="--sum: 3.2729">
-              <li class="media-grid__item" style="--ar: 1.7737"><button type="button" class="media-grid__btn" aria-label="Open 5th European Culture and Technology Lab+ Annual Conference — image 1 of 4 fullscreen"><img src="../../assets/images/exhibitions/5th-european-culture-and-technology-lab/ect5.webp" alt="5th European Culture and Technology Lab+ Annual Conference — image 1 of 4" width="2116" height="1193" loading="eager" decoding="async" /></button></li>
-              <li class="media-grid__item" style="--ar: 1.4993"><button type="button" class="media-grid__btn" aria-label="Open 5th European Culture and Technology Lab+ Annual Conference — image 2 of 4 fullscreen"><img src="../../assets/images/exhibitions/5th-european-culture-and-technology-lab/ect.webp" alt="5th European Culture and Technology Lab+ Annual Conference — image 2 of 4" width="2048" height="1366" loading="eager" decoding="async" /></button></li>
-            </ul>
-            <ul class="media-grid__row" style="--sum: 2.9985">
-              <li class="media-grid__item" style="--ar: 1.4993"><button type="button" class="media-grid__btn" aria-label="Open 5th European Culture and Technology Lab+ Annual Conference — image 3 of 4 fullscreen"><img src="../../assets/images/exhibitions/5th-european-culture-and-technology-lab/ect1.webp" alt="5th European Culture and Technology Lab+ Annual Conference — image 3 of 4" width="2048" height="1366" loading="eager" decoding="async" /></button></li>
-              <li class="media-grid__item" style="--ar: 1.4993"><button type="button" class="media-grid__btn" aria-label="Open 5th European Culture and Technology Lab+ Annual Conference — image 4 of 4 fullscreen"><img src="../../assets/images/exhibitions/5th-european-culture-and-technology-lab/ect2.webp" alt="5th European Culture and Technology Lab+ Annual Conference — image 4 of 4" width="2048" height="1366" loading="lazy" decoding="async" /></button></li>
-            </ul>
-          </div>
-        </div>
+      <div class="work-page__intro" data-work-body-host>
+        <p class="work-page__description text-plate">Talk at the 5th ECT Lab+ (Baltan Laboratories): Symmetrical Fictions—technology, contemporary art, and speculative research.</p>
       </div>
     </article>
   </main>
@@ -136,7 +135,7 @@
   <script src="../../js/utils.js"></script>
   <script src="../../js/work-lookup.js"></script>
   <script src="../../js/imageSizes.parts.js"></script>
-  <script src="../../js/viewer.js"></script>
+  <script src="../../js/carousel.js"></script>
   <script src="../../js/work-detail.js"></script>
   <script src="../../js/work-page.js"></script>
   <script src="../../js/router.js"></script>
