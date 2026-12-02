@@ -1,6 +1,101 @@
 {
   "items": [
     {
+      "id": "colour-study-thaw",
+      "title": "Colour Study I: Thaw",
+      "category": "VISUAL RESEARCH",
+      "color": "saffron",
+      "images": [
+        "./assets/images/visual/colour/1.webp",
+        "./assets/images/visual/colour/6.webp",
+        "./assets/images/visual/colour/20.webp",
+        "./assets/images/visual/colour/21.webp",
+        "./assets/images/visual/colour/22.webp",
+        "./assets/images/visual/colour/23.webp",
+        "./assets/images/visual/colour/24.webp",
+        "./assets/images/visual/colour/36.webp",
+        "./assets/images/visual/colour/38.webp",
+        "./assets/images/visual/colour/39.webp",
+        "./assets/images/visual/colour/60.webp"
+      ]
+    },
+    {
+      "id": "colour-study-saffron",
+      "title": "Colour Study II: Saffron",
+      "category": "VISUAL RESEARCH",
+      "color": "saffron",
+      "images": [
+        "./assets/images/visual/colour/11.webp",
+        "./assets/images/visual/colour/17.webp",
+        "./assets/images/visual/colour/29.webp",
+        "./assets/images/visual/colour/30.webp",
+        "./assets/images/visual/colour/31.webp",
+        "./assets/images/visual/colour/35.webp",
+        "./assets/images/visual/colour/43.webp",
+        "./assets/images/visual/colour/52.webp",
+        "./assets/images/visual/colour/54.webp",
+        "./assets/images/visual/colour/55.webp",
+        "./assets/images/visual/colour/56.webp"
+      ]
+    },
+    {
+      "id": "colour-study-sediment",
+      "title": "Colour Study III: Sediment",
+      "category": "VISUAL RESEARCH",
+      "color": "saffron",
+      "images": [
+        "./assets/images/visual/colour/2.webp",
+        "./assets/images/visual/colour/5.webp",
+        "./assets/images/visual/colour/9.webp",
+        "./assets/images/visual/colour/12.webp",
+        "./assets/images/visual/colour/32.webp",
+        "./assets/images/visual/colour/33.webp",
+        "./assets/images/visual/colour/34.webp",
+        "./assets/images/visual/colour/41.webp",
+        "./assets/images/visual/colour/45.webp",
+        "./assets/images/visual/colour/47.webp"
+      ]
+    },
+    {
+      "id": "colour-study-negative-space",
+      "title": "Colour Study IV: Negative Space",
+      "category": "VISUAL RESEARCH",
+      "color": "saffron",
+      "images": [
+        "./assets/images/visual/colour/0.webp",
+        "./assets/images/visual/colour/3.webp",
+        "./assets/images/visual/colour/7.webp",
+        "./assets/images/visual/colour/8.webp",
+        "./assets/images/visual/colour/10.webp",
+        "./assets/images/visual/colour/13.webp",
+        "./assets/images/visual/colour/25.webp",
+        "./assets/images/visual/colour/26.webp",
+        "./assets/images/visual/colour/28.webp",
+        "./assets/images/visual/colour/37.webp",
+        "./assets/images/visual/colour/46.webp",
+        "./assets/images/visual/colour/50.webp",
+        "./assets/images/visual/colour/53.webp"
+      ]
+    },
+    {
+      "id": "colour-study-flesh-and-lilac",
+      "title": "Colour Study V: Flesh and Lilac",
+      "category": "VISUAL RESEARCH",
+      "color": "saffron",
+      "images": [
+        "./assets/images/visual/colour/19.webp",
+        "./assets/images/visual/colour/40.webp",
+        "./assets/images/visual/colour/42.webp",
+        "./assets/images/visual/colour/48.webp",
+        "./assets/images/visual/colour/49.webp",
+        "./assets/images/visual/colour/57.webp",
+        "./assets/images/visual/colour/58.webp",
+        "./assets/images/visual/colour/59.webp",
+        "./assets/images/visual/colour/61.webp",
+        "./assets/images/visual/colour/62.webp"
+      ]
+    },
+    {
       "id": "reaction-diffusion-01",
       "title": "Reaction Diffusion",
       "category": "VISUAL RESEARCH",
