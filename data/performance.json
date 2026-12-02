@@ -8,7 +8,7 @@
       "year": "2026",
       "date": "2 October 2026",
       "description": "A VJ project built from found footage and media.",
-      "fullDescription": "Efforts in Displacement is a VJ project built from found footage and media.",
+      "fullDescription": "Efforts in Displacement is a VJ project built from found footage and media.\n\nThe project continues in two image series. In Reaction Diffusion, frames are run through a reaction-diffusion process until the footage dissolves into growing maze patterns. Colour Study takes it further: 55 frames sorted into five groups by colour and texture, Thaw, Saffron, Sediment, Negative Space, and Flesh and Lilac.\n\nThe last images on this page follow that progression, from the performance to Reaction Diffusion to the Colour Study.",
       "medium": "Live visuals, found footage, media",
       "images": [
         "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-01.webp",
@@ -38,13 +38,49 @@
         "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-25.webp",
         "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-26.webp",
         "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-27.webp",
-        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-28.webp"
+        "./assets/images/installations/efforts-in-displacement/efforts-in-displacement-28.webp",
+        "./assets/images/visual/reactiondiffusion/reactiondiff.8.webp",
+        "./assets/images/visual/reactiondiffusion/reactiondiff.23.webp",
+        "./assets/images/visual/reactiondiffusion/reactiondiff.33.webp",
+        "./assets/images/visual/colour/20.webp",
+        "./assets/images/visual/colour/35.webp",
+        "./assets/images/visual/colour/9.webp",
+        "./assets/images/visual/colour/25.webp",
+        "./assets/images/visual/colour/48.webp"
       ],
       "shapeOrder": [
         "square",
         "landscape",
         "portrait"
-      ]
+      ],
+      "urls": {
+        "links": [
+          {
+            "url": "./work/reaction-diffusion-01/",
+            "label": "Reaction Diffusion"
+          },
+          {
+            "url": "./work/colour-study-thaw/",
+            "label": "Colour Study I: Thaw"
+          },
+          {
+            "url": "./work/colour-study-saffron/",
+            "label": "Colour Study II: Saffron"
+          },
+          {
+            "url": "./work/colour-study-sediment/",
+            "label": "Colour Study III: Sediment"
+          },
+          {
+            "url": "./work/colour-study-negative-space/",
+            "label": "Colour Study IV: Negative Space"
+          },
+          {
+            "url": "./work/colour-study-flesh-and-lilac/",
+            "label": "Colour Study V: Flesh and Lilac"
+          }
+        ]
+      }
     },
     {
       "id": "hackathon-huba-degraaff",
